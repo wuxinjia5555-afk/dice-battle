@@ -4,6 +4,8 @@ import { DEFAULT_SKILLS } from "@dice-battle/engine";
 export type BoardHandlers = {
   modeLabel: string;
   playerRole?: "A" | "B" | null;
+  animHit?: "A" | "B";
+  animNewRound?: boolean;
   getState: () => GameState;
   onPass: () => void;
   onSkill: (skillId: string) => void;
@@ -18,7 +20,7 @@ function hpBar(hp: number, cls: string): string {
 }
 
 function playerCard(
-  label: string,
+  id: "A" | "B",
   hp: number,
   ap: number,
   isActor: boolean,
@@ -26,15 +28,19 @@ function playerCard(
   barCls: string,
 ): string {
   return `
-    <div class="player-card ${isActor ? "active" : ""}">
+    <div class="player-card ${isActor ? "active" : ""}" data-player="${id}">
       <div class="player-header">
-        <span class="player-name">${label}</span>
+        <span class="player-name">玩家 ${id}</span>
         ${isActor ? '<span class="turn-badge">行动中</span>' : ""}
       </div>
       ${hpBar(hp, barCls)}
       <div class="player-stats">
-        <span class="${hpCls}">HP ${Math.max(0, hp)} / ${MAX_HP}</span>
-        <span class="ap-label">AP <strong>${ap}</strong></span>
+        <span class="${hpCls}">HP <strong>${Math.max(0, hp)}</strong> <span class="stat-max">/ ${MAX_HP}</span></span>
+      </div>
+      <div class="ap-display">
+        <span class="ap-icon">⚡</span>
+        <span class="ap-value">${ap}</span>
+        <span class="ap-unit">AP</span>
       </div>
     </div>`;
 }
@@ -58,9 +64,9 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
     .slice(-12)
     .map((r) => {
       if (r.kind === "ap_roll") {
-        return `🎲 ${r.player === "A" ? "玩家A" : "玩家B"} 掷AP [${r.dice.join(", ")}] → 获得 ${r.ap} AP`;
+        return `🎲 玩家${r.player} 掷AP [${r.dice.join(", ")}] → 获得 ${r.ap} AP`;
       }
-      return `⚔️ ${r.player === "A" ? "玩家A" : "玩家B"} 使用 ${r.skillId}：骰子 ${r.skillRoll} + ${r.damageFlat} = ${r.damage} 伤害`;
+      return `⚔️ 玩家${r.player} 使用 ${r.skillId}：${r.skillRoll} + ${r.damageFlat} = ${r.damage} 伤害`;
     })
     .join("\n");
 
@@ -82,9 +88,9 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
     ${phaseText}
 
     <div class="players-row">
-      ${playerCard("玩家 A", state.hp.A, state.ap.A, actor === "A", "hp-a", "bar-a")}
+      ${playerCard("A", state.hp.A, state.ap.A, actor === "A", "hp-a", "bar-a")}
       <div class="vs">VS</div>
-      ${playerCard("玩家 B", state.hp.B, state.ap.B, actor === "B", "hp-b", "bar-b")}
+      ${playerCard("B", state.hp.B, state.ap.B, actor === "B", "hp-b", "bar-b")}
     </div>
 
     ${waitMsg}
@@ -100,7 +106,7 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
             (s) => `
           <button class="btn-skill" ${!canInput || !afford(s.id) ? "disabled" : ""} data-skill="${s.id}">
             <span class="skill-name">${s.name}</span>
-            <span class="skill-cost">${s.cost} AP</span>
+            <span class="skill-cost">⚡${s.cost} AP</span>
           </button>`,
           )
           .join("")}
@@ -118,6 +124,27 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
       <div class="log">${state.log.slice(-40).join("\n") || "—"}</div>
     </div>
   `;
+
+  // 动画：受击抖动
+  if (h.animHit) {
+    const card = app.querySelector<HTMLElement>(`[data-player="${h.animHit}"]`);
+    if (card) {
+      requestAnimationFrame(() => {
+        card.classList.add("anim-shake");
+        card.addEventListener("animationend", () => card.classList.remove("anim-shake"), { once: true });
+      });
+    }
+  }
+
+  // 动画：新大会合闪光
+  if (h.animNewRound) {
+    app.querySelectorAll<HTMLElement>(".player-card").forEach((card) => {
+      requestAnimationFrame(() => {
+        card.classList.add("anim-pulse");
+        card.addEventListener("animationend", () => card.classList.remove("anim-pulse"), { once: true });
+      });
+    });
+  }
 
   app.querySelector('[data-act="pass"]')?.addEventListener("click", () => {
     if (!canInput) return;
