@@ -8,24 +8,36 @@ import {
   DEFAULT_MAX_HP,
   DEFAULT_MAX_MAJOR_ROUNDS,
 } from "@dice-battle/engine";
+import type { RollEvent } from "@dice-battle/engine";
 import { mountBoard } from "./ui.js";
+import { showDiceRoll } from "./dice.js";
 
 const rng = makeRng();
 let state = createGame({ maxHp: DEFAULT_MAX_HP, maxMajorRounds: DEFAULT_MAX_MAJOR_ROUNDS });
 state = beginMatch(state, rng, DEFAULT_SKILLS);
 
-const delay = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+async function playRolls(app: HTMLElement, rolls: RollEvent[]): Promise<void> {
+  for (const r of rolls) {
+    if (r.kind === "skill_roll") {
+      await showDiceRoll(app, [r.skillRoll], `玩家${r.player} 攻击骰`, 4000);
+    } else if (r.kind === "ap_roll") {
+      await showDiceRoll(app, r.dice, `玩家${r.player} 行动力 · 第 ${r.majorRound} 会合`, 3000);
+    }
+  }
+}
 
-function runAiUntilHuman() {
+function runAiUntilHuman(): RollEvent[] {
+  const prevLen = state.rollLog.length;
   while (state.phase === "playing" && state.grandRoundActive && state.currentActor === "B") {
     const a = chooseAiAction(state, DEFAULT_SKILLS, rng);
     applyAction(state, a, rng, DEFAULT_SKILLS);
   }
+  return state.rollLog.slice(prevLen);
 }
 
 export function initPvE() {
   const app = document.querySelector<HTMLDivElement>("#app")!;
-  runAiUntilHuman();
+  const initRolls = state.rollLog.slice(0);
 
   function render(opts?: { animHit?: "A" | "B"; animNewRound?: boolean }) {
     mountBoard(app, {
@@ -35,35 +47,44 @@ export function initPvE() {
       animNewRound: opts?.animNewRound,
       getState: () => state,
       onPass: async () => {
+        const prevLen = state.rollLog.length;
         const prevMR = state.majorRound;
         applyAction(state, { type: "pass" }, rng, DEFAULT_SKILLS);
-        // 先显示玩家行动结果
+        // 显示玩家行动骰（pass 无骰，但可能触发新回合 AP 骰）
+        await playRolls(app, state.rollLog.slice(prevLen));
         render({ animNewRound: state.majorRound > prevMR });
-        await delay(500);
-        // 再执行 AI
+        // AI 回合
+        const aiRolls = runAiUntilHuman();
         const prevHpA = state.hp.A;
-        runAiUntilHuman();
-        render({ animHit: state.hp.A < prevHpA ? "A" : undefined });
+        await playRolls(app, aiRolls);
+        render({ animHit: prevHpA > state.hp.A ? "A" : undefined });
       },
       onSkill: async (id) => {
+        const prevLen = state.rollLog.length;
         const prevMR = state.majorRound;
         applyAction(state, { type: "use_skill", skillId: id }, rng, DEFAULT_SKILLS);
-        // 先显示玩家攻击动画
+        // 玩家攻击骰 + 可能的新回合 AP 骰
+        await playRolls(app, state.rollLog.slice(prevLen));
         render({ animHit: "B", animNewRound: state.majorRound > prevMR });
-        await delay(500);
-        // 再执行 AI
+        // AI 回合
         const prevHpA = state.hp.A;
-        runAiUntilHuman();
-        render({ animHit: state.hp.A < prevHpA ? "A" : undefined });
+        const aiRolls = runAiUntilHuman();
+        await playRolls(app, aiRolls);
+        render({ animHit: prevHpA > state.hp.A ? "A" : undefined });
       },
-      onNewGame: () => {
+      onNewGame: async () => {
         state = createGame({ maxHp: DEFAULT_MAX_HP, maxMajorRounds: DEFAULT_MAX_MAJOR_ROUNDS });
         state = beginMatch(state, rng, DEFAULT_SKILLS);
-        runAiUntilHuman();
+        render();
+        await playRolls(app, state.rollLog.slice(0));
         render({ animNewRound: true });
       },
     });
   }
 
-  render();
+  (async () => {
+    render();
+    await playRolls(app, initRolls);
+    render({ animNewRound: true });
+  })();
 }

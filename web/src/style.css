@@ -122,6 +122,84 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn-new { background: #14532d; color: #e8eaef; border-color: #16a34a; width: 100%; }
 .btn-new:hover { background: #166534; }
 
+/* ── 骰子浮层 ── */
+.dice-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  animation: fadeIn 0.2s ease;
+  pointer-events: all;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.dice-card {
+  background: #1a1f2e;
+  border: 1px solid #3d4d6b;
+  border-radius: 20px;
+  padding: 2rem 2.5rem;
+  text-align: center;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+  min-width: 200px;
+}
+.dice-title {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9aa3b5;
+  margin-bottom: 1.5rem;
+}
+.dice-row {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.dice-sum {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fbbf24;
+  min-height: 2rem;
+}
+
+/* 3D 骰子 */
+.dscene {
+  perspective: 320px;
+  width: 80px;
+  height: 80px;
+}
+.dcube {
+  width: 80px;
+  height: 80px;
+  position: relative;
+  transform-style: preserve-3d;
+}
+.dface {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: #f5f5f0;
+  border: 2px solid #ccc;
+  border-radius: 12px;
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  padding: 10px;
+  box-shadow: inset 0 0 8px rgba(0,0,0,0.12);
+}
+.dface i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #1a1a2e;
+  justify-self: center;
+  align-self: center;
+  font-style: normal;
+}
+
 /* ── 日志 ── */
 .log {
   font-family: ui-monospace, monospace; font-size: 0.8rem;
