@@ -1,18 +1,35 @@
+const DOTS: Record<number, [number, number][]> = {
+  1: [[2,2]],
+  2: [[1,3],[3,1]],
+  3: [[1,3],[2,2],[3,1]],
+  4: [[1,1],[1,3],[3,1],[3,3]],
+  5: [[1,1],[1,3],[2,2],[3,1],[3,3]],
+  6: [[1,1],[1,3],[2,1],[2,3],[3,1],[3,3]],
+};
+
+const FACES = [
+  { t: "translateZ(50px)",                v: 1 },
+  { t: "rotateY(180deg) translateZ(50px)", v: 6 },
+  { t: "rotateY(90deg) translateZ(50px)",  v: 2 },
+  { t: "rotateY(-90deg) translateZ(50px)", v: 5 },
+  { t: "rotateX(-90deg) translateZ(50px)", v: 4 },
+  { t: "rotateX(90deg) translateZ(50px)",  v: 3 },
+];
+
+function faceHtml(v: number, t: string): string {
+  const dots = DOTS[v].map(([r,c]) => `<i style="grid-row:${r};grid-column:${c}"></i>`).join("");
+  return `<div class="dface dface-deco" style="transform:${t}">${dots}</div>`;
+}
+
 export function initHome() {
   const app = document.querySelector<HTMLDivElement>("#app")!;
+  const facesHtml = FACES.map((f) => faceHtml(f.v, f.t)).join("");
 
   app.innerHTML = `
     <div class="home">
       <div class="home-deco">
         <div class="dscene dscene-deco">
-          <div class="dcube dcube-deco">
-            <div class="dface dface-deco" style="transform:translateZ(40px)"><i style="grid-row:2;grid-column:2"></i></div>
-            <div class="dface dface-deco" style="transform:rotateY(180deg) translateZ(40px)"><i style="grid-row:1;grid-column:1"></i><i style="grid-row:1;grid-column:3"></i><i style="grid-row:2;grid-column:1"></i><i style="grid-row:2;grid-column:3"></i><i style="grid-row:3;grid-column:1"></i><i style="grid-row:3;grid-column:3"></i></div>
-            <div class="dface dface-deco" style="transform:rotateY(90deg) translateZ(40px)"><i style="grid-row:1;grid-column:3"></i><i style="grid-row:3;grid-column:1"></i></div>
-            <div class="dface dface-deco" style="transform:rotateY(-90deg) translateZ(40px)"><i style="grid-row:1;grid-column:1"></i><i style="grid-row:1;grid-column:3"></i><i style="grid-row:2;grid-column:2"></i><i style="grid-row:3;grid-column:1"></i><i style="grid-row:3;grid-column:3"></i></div>
-            <div class="dface dface-deco" style="transform:rotateX(90deg) translateZ(40px)"><i style="grid-row:1;grid-column:1"></i><i style="grid-row:1;grid-column:3"></i><i style="grid-row:3;grid-column:1"></i><i style="grid-row:3;grid-column:3"></i></div>
-            <div class="dface dface-deco" style="transform:rotateX(-90deg) translateZ(40px)"><i style="grid-row:1;grid-column:3"></i><i style="grid-row:2;grid-column:2"></i><i style="grid-row:3;grid-column:1"></i></div>
-          </div>
+          <div class="dcube dcube-deco">${facesHtml}</div>
         </div>
       </div>
 
