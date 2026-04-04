@@ -41,7 +41,7 @@ export function initPvE() {
 
   function render(opts?: { animHit?: "A" | "B"; animNewRound?: boolean }) {
     mountBoard(app, {
-      modeLabel: "PvE（你=A，AI=B）",
+      modeLabel: "对战王哲（你=A）",
       playerRole: "A",
       animHit: opts?.animHit,
       animNewRound: opts?.animNewRound,

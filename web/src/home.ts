@@ -46,8 +46,8 @@ export function initHome() {
         </a>
         <a class="mode-card" href="?mode=pve">
           <span class="mode-icon">🤖</span>
-          <span class="mode-name">对战 AI</span>
-          <span class="mode-desc">单人挑战电脑</span>
+          <span class="mode-name">对战王哲</span>
+          <span class="mode-desc">单人挑战王哲</span>
         </a>
         <a class="mode-card" href="?mode=online">
           <span class="mode-icon">🌐</span>
