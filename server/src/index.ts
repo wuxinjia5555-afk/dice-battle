@@ -1,4 +1,4 @@
-import { createServer } from "node:http";
+import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import { WebSocketServer, type WebSocket } from "ws";
 import {
   createGame,
@@ -11,7 +11,34 @@ import type { GameAction, GameState } from "../../engine/dist/index.js";
 
 const PORT = Number(process.env.PORT) || 8787;
 
-type Client = { ws: WebSocket; role: "A" | "B" | null };
+// ── 昵称注册表（内存，重启清空） ──
+const nicknameToUuid = new Map<string, string>(); // nickname → uuid
+const uuidToNickname = new Map<string, string>(); // uuid → nickname
+
+function corsHeaders() {
+  return {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
+}
+
+function readBody(req: IncomingMessage): Promise<string> {
+  return new Promise((resolve) => {
+    let data = "";
+    req.on("data", (chunk) => (data += chunk));
+    req.on("end", () => resolve(data));
+  });
+}
+
+function jsonRes(res: ServerResponse, status: number, body: object) {
+  const json = JSON.stringify(body);
+  res.writeHead(status, { "Content-Type": "application/json", ...corsHeaders() });
+  res.end(json);
+}
+
+// ── WebSocket 房间 ──
+type Client = { ws: WebSocket; role: "A" | "B" | null; nickname: string };
 
 const clients: Client[] = [];
 let state: GameState = createGame({ maxHp: 120, maxMajorRounds: 10 });
@@ -23,6 +50,10 @@ function broadcast() {
     type: "state_update",
     state,
     rolls: state.rollLog.slice(-32),
+    nicknames: {
+      A: clients.find((c) => c.role === "A")?.nickname ?? "玩家A",
+      B: clients.find((c) => c.role === "B")?.nickname ?? "玩家B",
+    },
   });
   for (const c of clients) {
     if (c.ws.readyState === 1) c.ws.send(payload);
@@ -31,7 +62,7 @@ function broadcast() {
 
 function sendRole(c: Client) {
   if (c.role) {
-    c.ws.send(JSON.stringify({ type: "hello", role: c.role }));
+    c.ws.send(JSON.stringify({ type: "hello", role: c.role, nickname: c.nickname }));
   }
 }
 
@@ -41,34 +72,92 @@ function sendState(ws: WebSocket) {
       type: "state_update",
       state,
       rolls: state.rollLog.slice(-32),
+      nicknames: {
+        A: clients.find((c) => c.role === "A")?.nickname ?? "玩家A",
+        B: clients.find((c) => c.role === "B")?.nickname ?? "玩家B",
+      },
     }),
   );
 }
 
 type ClientMessage =
-  | { type: "join_room" }
+  | { type: "join_room"; nickname?: string }
   | { type: "sync_request" }
   | { type: "action"; action: GameAction; seq: number };
 
-const httpServer = createServer((req, res) => {
-  const path = req.url?.split("?")[0] ?? "/";
+const httpServer = createServer(async (req, res) => {
+  const url = new URL(req.url ?? "/", `http://localhost`);
+  const path = url.pathname;
+
+  // CORS preflight
+  if (req.method === "OPTIONS") {
+    res.writeHead(204, corsHeaders());
+    res.end();
+    return;
+  }
+
   if (path === "/" || path === "/health") {
-    res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+    res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", ...corsHeaders() });
     res.end("dice-battle ok");
     return;
   }
-  res.writeHead(404);
+
+  // GET /nickname/check?name=xxx
+  if (path === "/nickname/check" && req.method === "GET") {
+    const name = url.searchParams.get("name") ?? "";
+    const taken = nicknameToUuid.has(name);
+    jsonRes(res, 200, { available: !taken });
+    return;
+  }
+
+  // POST /nickname/register  { nickname, uuid }
+  if (path === "/nickname/register" && req.method === "POST") {
+    try {
+      const body = JSON.parse(await readBody(req)) as { nickname?: string; uuid?: string };
+      const { nickname, uuid } = body;
+      if (!nickname || !uuid || nickname.trim().length === 0) {
+        jsonRes(res, 400, { error: "昵称和 uuid 不能为空" });
+        return;
+      }
+      const trimmed = nickname.trim();
+      if (trimmed.length > 12) {
+        jsonRes(res, 400, { error: "昵称不能超过 12 个字符" });
+        return;
+      }
+      const existingUuid = nicknameToUuid.get(trimmed);
+      if (existingUuid && existingUuid !== uuid) {
+        jsonRes(res, 409, { error: "昵称已被使用" });
+        return;
+      }
+      // 释放旧昵称
+      const oldNickname = uuidToNickname.get(uuid);
+      if (oldNickname && oldNickname !== trimmed) {
+        nicknameToUuid.delete(oldNickname);
+      }
+      nicknameToUuid.set(trimmed, uuid);
+      uuidToNickname.set(uuid, trimmed);
+      jsonRes(res, 200, { ok: true, nickname: trimmed });
+    } catch {
+      jsonRes(res, 400, { error: "请求格式错误" });
+    }
+    return;
+  }
+
+  res.writeHead(404, corsHeaders());
   res.end();
 });
 
 const wss = new WebSocketServer({ server: httpServer });
 
 httpServer.listen(PORT, () => {
-  console.log(`dice-battle http+ws http://localhost:${PORT} (health: /health)`);
+  console.log(`dice-battle http+ws http://localhost:${PORT}`);
 });
 
-wss.on("connection", (ws) => {
-  const client: Client = { ws, role: null };
+wss.on("connection", (ws, req) => {
+  const url = new URL(req.url ?? "/", `http://localhost`);
+  const nickname = url.searchParams.get("nickname") ?? "匿名";
+  const client: Client = { ws, role: null, nickname };
+
   if (clients.length >= 2) {
     ws.send(JSON.stringify({ type: "error", message: "房间已满（1v1）" }));
     ws.close();
@@ -99,24 +188,14 @@ wss.on("connection", (ws) => {
 
       const expect = state.actionSeq + 1;
       if (msg.seq !== expect) {
-        if (msg.seq === state.actionSeq) {
-          sendState(ws);
-          return;
-        }
-        ws.send(
-          JSON.stringify({
-            type: "error",
-            message: `actionSeq 期望 ${expect}，收到 ${msg.seq}`,
-          }),
-        );
+        if (msg.seq === state.actionSeq) { sendState(ws); return; }
+        ws.send(JSON.stringify({ type: "error", message: `actionSeq 期望 ${expect}，收到 ${msg.seq}` }));
         return;
       }
 
       applyAction(state, msg.action, rng, skills);
       broadcast();
-    } catch {
-      /* ignore */
-    }
+    } catch { /* ignore */ }
   });
 
   ws.on("close", () => {

@@ -21,7 +21,9 @@ function faceHtml(v: number, t: string): string {
   return `<div class="dface-deco" style="transform:${t}">${dots}</div>`;
 }
 
-export function initHome() {
+import type { Profile } from "./profile.js";
+
+export function initHome(profile?: Profile) {
   const app = document.querySelector<HTMLDivElement>("#app")!;
   const facesHtml = FACES.map((f) => faceHtml(f.v, f.t)).join("");
 
@@ -36,6 +38,7 @@ export function initHome() {
       <div class="home-hero">
         <h1 class="home-title">王哲游戏</h1>
         <p class="home-sub">掷骰分配行动力 · 施法决出胜负</p>
+        ${profile ? `<p class="home-user">👤 ${profile.nickname}</p>` : ""}
       </div>
 
       <div class="home-modes">

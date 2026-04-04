@@ -140,6 +140,54 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn-new { background: #14532d; color: #e8eaef; border-color: #16a34a; width: 100%; }
 .btn-new:hover { background: #166534; }
 
+/* ── 昵称设置页 ── */
+.profile-setup {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.profile-card {
+  background: #1a1f2e;
+  border: 1px solid #2a3145;
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+.profile-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem; }
+.profile-sub { color: #9aa3b5; font-size: 0.9rem; margin: 0 0 1.2rem; }
+.nickname-input {
+  width: 100%;
+  background: #0f1219;
+  border: 1px solid #2a3145;
+  border-radius: 8px;
+  color: #e8eaef;
+  font-size: 1.1rem;
+  padding: 0.6rem 0.9rem;
+  outline: none;
+  margin-bottom: 0.5rem;
+  transition: border-color 0.15s;
+}
+.nickname-input:focus { border-color: #4f6ef3; }
+.nickname-msg { font-size: 0.85rem; min-height: 1.2rem; margin-bottom: 0.75rem; }
+.nickname-submit {
+  width: 100%;
+  background: #3b5bdb;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.65rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.nickname-submit:hover:not(:disabled) { background: #4f6ef3; }
+.nickname-submit:disabled { opacity: 0.4; cursor: not-allowed; }
+
 /* ── 首页 ── */
 .home {
   min-height: 90vh;
@@ -207,6 +255,7 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
   -webkit-text-fill-color: transparent;
 }
 .home-sub { color: #9aa3b5; font-size: 1rem; margin: 0; }
+.home-user { color: #fbbf24; font-size: 0.9rem; margin: 0.4rem 0 0; }
 
 .home-modes {
   display: flex;
