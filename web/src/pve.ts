@@ -16,12 +16,14 @@ const rng = makeRng();
 let state = createGame({ maxHp: DEFAULT_MAX_HP, maxMajorRounds: DEFAULT_MAX_MAJOR_ROUNDS });
 state = beginMatch(state, rng, DEFAULT_SKILLS);
 
+const PVE_NAMES: Record<string, string> = { A: "玩家A", B: "王哲" };
+
 async function playRolls(app: HTMLElement, rolls: RollEvent[]): Promise<void> {
   for (const r of rolls) {
     if (r.kind === "skill_roll") {
-      await showDiceRoll(app, [r.skillRoll], `玩家${r.player} 攻击骰`, 2000);
+      await showDiceRoll(app, [r.skillRoll], `${PVE_NAMES[r.player]} 攻击骰`, 2000);
     } else if (r.kind === "ap_roll") {
-      await showDiceRoll(app, r.dice, `玩家${r.player} 行动力 · 第 ${r.majorRound} 会合`, 3000);
+      await showDiceRoll(app, r.dice, `${PVE_NAMES[r.player]} 行动力 · 第 ${r.majorRound} 会合`, 3000);
     }
   }
 }
@@ -43,6 +45,7 @@ export function initPvE() {
     mountBoard(app, {
       modeLabel: "对战王哲（你=A）",
       playerRole: "A",
+      playerNames: { A: "玩家 A", B: "王哲" },
       animHit: opts?.animHit,
       animNewRound: opts?.animNewRound,
       getState: () => state,

@@ -4,6 +4,7 @@ import { DEFAULT_SKILLS } from "@dice-battle/engine";
 export type BoardHandlers = {
   modeLabel: string;
   playerRole?: "A" | "B" | null;
+  playerNames?: { A: string; B: string };
   animHit?: "A" | "B";
   animNewRound?: boolean;
   getState: () => GameState;
@@ -26,11 +27,12 @@ function playerCard(
   isActor: boolean,
   hpCls: string,
   barCls: string,
+  name: string,
 ): string {
   return `
     <div class="player-card ${isActor ? "active" : ""}" data-player="${id}">
       <div class="player-header">
-        <span class="player-name">玩家 ${id}</span>
+        <span class="player-name">${name}</span>
         ${isActor ? '<span class="turn-badge">行动中</span>' : ""}
       </div>
       ${hpBar(hp, barCls)}
@@ -48,6 +50,7 @@ function playerCard(
 export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
   const state = h.getState();
   const skills = DEFAULT_SKILLS;
+  const names = h.playerNames ?? { A: "玩家 A", B: "玩家 B" };
   const over = state.phase === "game_over";
   const actor = state.currentActor;
   const canAct = !over && state.grandRoundActive;
@@ -91,9 +94,9 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
     ${phaseText}
 
     <div class="players-row">
-      ${playerCard("A", state.hp.A, state.ap.A, actor === "A", "hp-a", "bar-a")}
+      ${playerCard("A", state.hp.A, state.ap.A, actor === "A", "hp-a", "bar-a", names.A)}
       <div class="vs">VS</div>
-      ${playerCard("B", state.hp.B, state.ap.B, actor === "B", "hp-b", "bar-b")}
+      ${playerCard("B", state.hp.B, state.ap.B, actor === "B", "hp-b", "bar-b", names.B)}
     </div>
 
     ${waitMsg}
