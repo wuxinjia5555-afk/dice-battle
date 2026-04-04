@@ -14,8 +14,8 @@ const SHOW_FACE: Record<number, { x: number; y: number }> = {
   6: { x: 0,   y: 180 },  // 后
   2: { x: 0,   y: -90 },  // 右
   5: { x: 0,   y: 90  },  // 左
-  4: { x: -90, y: 0   },  // 上
-  3: { x: 90,  y: 0   },  // 下
+  4: { x: 90,  y: 0   },  // 上
+  3: { x: -90, y: 0   },  // 下
 };
 
 // 六个面的 CSS transform（骰子默认正视角）
