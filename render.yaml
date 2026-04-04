@@ -1,0 +1,13 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# 免费实例会在无流量时休眠，首次连接可能需等待约 1 分钟。
+services:
+  - type: web
+    name: dice-battle-ws
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build -w engine
+    startCommand: npm run start:server
+    envVars:
+      - key: NODE_VERSION
+        value: "20"

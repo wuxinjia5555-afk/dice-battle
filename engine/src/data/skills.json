@@ -1,0 +1,16 @@
+{
+  "skills": [
+    {
+      "id": "jab",
+      "name": "刺击",
+      "cost": 4,
+      "damageFlat": 2
+    },
+    {
+      "id": "smash",
+      "name": "重击",
+      "cost": 10,
+      "damageFlat": 5
+    }
+  ]
+}

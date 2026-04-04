@@ -1,0 +1,17 @@
+{
+  "name": "dice-battle",
+  "private": true,
+  "workspaces": ["engine", "web", "server"],
+  "scripts": {
+    "build": "npm run build -w engine && npm run build -w web && npm run build -w server",
+    "dev": "concurrently \"npm run dev -w server\" \"npm run dev -w web\"",
+    "dev:web": "npm run dev -w web",
+    "dev:server": "npm run dev -w server",
+    "start:server": "npm run start -w server",
+    "test": "npm run test -w engine"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.2"
+  }
+}

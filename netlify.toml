@@ -1,0 +1,10 @@
+# 部署前在 Netlify 控制台设置构建环境变量：
+# VITE_WS_URL = wss://你的-Render-服务名.onrender.com
+# （页面是 https 时必须用 wss://）
+
+[build]
+  command = "npm install && npm run build -w engine && npm run build -w web"
+  publish = "web/dist"
+
+[build.environment]
+  NODE_VERSION = "20"
