@@ -2,11 +2,15 @@ import "./style.css";
 import { ensureProfile } from "./profile.js";
 
 const app = document.querySelector<HTMLDivElement>("#app")!;
-const mode = new URLSearchParams(location.search).get("mode");
+const params = new URLSearchParams(location.search);
+const mode = params.get("mode");
+const roomId = params.get("room") ?? undefined;
 
 ensureProfile(app).then((profile) => {
-  if (mode === "online") {
-    void import("./online.js").then((m) => m.initOnline(profile));
+  if (mode === "rooms") {
+    void import("./rooms.js").then((m) => m.initRooms(profile));
+  } else if (mode === "online") {
+    void import("./online.js").then((m) => m.initOnline(profile, roomId));
   } else if (mode === "pve") {
     void import("./pve.js").then((m) => m.initPvE());
   } else if (mode === "hotseat") {

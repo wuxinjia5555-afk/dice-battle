@@ -10,6 +10,7 @@ let role: "A" | "B" | null = null;
 let ws: WebSocket | null = null;
 let lastSeenSeq = -1;
 let nicknames: { A: string; B: string } = { A: "玩家A", B: "玩家B" };
+let serverRoomId: string | null = null;
 
 function sendAction(action: GameAction) {
   if (!ws || ws.readyState !== WebSocket.OPEN || !state) return;
@@ -28,12 +29,51 @@ async function playRolls(app: HTMLElement, rolls: RollEvent[]): Promise<void> {
   }
 }
 
-export function initOnline(profile?: Profile) {
+function renderInvite(app: HTMLElement, roomId: string) {
+  const inviteUrl = `${location.origin}${location.pathname}?mode=online&room=${roomId}`;
+  app.innerHTML = `
+    <div class="top-bar">
+      <a class="btn-home" href="/">← 首页</a>
+      <h1>🌐 联机 PvP</h1>
+    </div>
+    <div class="panel invite-panel">
+      <div class="panel-title">等待对手加入</div>
+      <p class="invite-hint">将以下邀请码或链接发给朋友：</p>
+      <div class="invite-code">${roomId}</div>
+      <div class="invite-link-row">
+        <input class="invite-link-input" readonly value="${inviteUrl}" />
+        <button class="btn-copy-link" id="btn-copy">复制链接</button>
+      </div>
+      <p class="invite-status">⏳ 等待对手连接…</p>
+    </div>
+  `;
+  app.querySelector<HTMLButtonElement>("#btn-copy")!.addEventListener("click", () => {
+    void navigator.clipboard.writeText(inviteUrl).then(() => {
+      const btn = app.querySelector<HTMLButtonElement>("#btn-copy")!;
+      if (!btn) return;
+      btn.textContent = "✓ 已复制";
+      setTimeout(() => { btn.textContent = "复制链接"; }, 2000);
+    });
+  });
+}
+
+export function initOnline(profile?: Profile, roomId?: string) {
+  // 重置模块级状态（支持同一页面多次调用）
+  state = null;
+  role = null;
+  ws = null;
+  lastSeenSeq = -1;
+  nicknames = { A: "玩家A", B: "玩家B" };
+  serverRoomId = null;
+
   const app = document.querySelector<HTMLDivElement>("#app")!;
-  app.innerHTML = `<p>正在连接…</p>`;
+  app.innerHTML = `<p class="panel">正在连接…</p>`;
 
   const nick = profile?.nickname ?? "匿名";
-  const connectUrl = `${wsUrl}?nickname=${encodeURIComponent(nick)}`;
+  const params = new URLSearchParams({ nickname: nick });
+  if (roomId) params.set("room", roomId);
+  const connectUrl = `${wsUrl}?${params.toString()}`;
+
   ws = new WebSocket(connectUrl);
 
   ws.addEventListener("open", () => {
@@ -43,12 +83,15 @@ export function initOnline(profile?: Profile) {
   ws.addEventListener("message", (ev) => {
     try {
       const msg = JSON.parse(String(ev.data)) as
-        | { type: "hello"; role: "A" | "B"; nickname: string }
+        | { type: "hello"; role: "A" | "B"; nickname: string; roomId?: string }
         | { type: "state_update"; state: GameState; rolls: RollEvent[]; nicknames: { A: string; B: string } }
-        | { type: "error"; message: string };
+        | { type: "error"; message: string }
+        | { type: "opponent_left"; message: string };
 
       if (msg.type === "hello") {
         role = msg.role;
+        serverRoomId = msg.roomId ?? null;
+        render();
       }
 
       if (msg.type === "state_update") {
@@ -68,18 +111,43 @@ export function initOnline(profile?: Profile) {
         }
       }
 
-      if (msg.type === "hello") render();
-      if (msg.type === "error") console.warn(msg.message);
+      if (msg.type === "opponent_left") {
+        app.innerHTML = `
+          <div class="panel" style="text-align:center;padding:2rem">
+            <p style="font-size:1.1rem;color:#f87171;margin-bottom:1rem">😔 对手已离开房间</p>
+            <a class="btn-home" href="/?mode=rooms" style="display:inline-block;margin-top:0.5rem">返回大厅</a>
+          </div>
+        `;
+      }
+
+      if (msg.type === "error") {
+        app.innerHTML = `
+          <div class="panel" style="text-align:center;padding:2rem">
+            <p style="font-size:1rem;color:#f87171;margin-bottom:1rem">❌ ${msg.message}</p>
+            <a class="btn-home" href="/?mode=rooms" style="display:inline-block">返回大厅</a>
+          </div>
+        `;
+      }
     } catch { /* ignore */ }
   });
 
   ws.addEventListener("close", () => {
-    app.innerHTML = `<p class="panel">连接已断开。请刷新重试。</p>`;
+    // 只在游戏进行时才提示断线（非正常关闭）
+    if (state && state.phase === "playing") {
+      app.innerHTML = `<p class="panel" style="text-align:center">连接已断开。<a href="/">返回首页</a></p>`;
+    }
   });
 
   function render(opts?: { animHit?: "A" | "B" }) {
     if (!state || !role) {
-      app.innerHTML = `<p class="panel">等待对手加入…</p>`;
+      // 等待对手加入：role=A 时显示邀请码
+      if (role === "A" && serverRoomId) {
+        renderInvite(app, serverRoomId);
+      } else if (!role) {
+        app.innerHTML = `<p class="panel">正在连接…</p>`;
+      } else {
+        app.innerHTML = `<p class="panel waiting">等待房主开始…</p>`;
+      }
       return;
     }
     mountBoard(app, {

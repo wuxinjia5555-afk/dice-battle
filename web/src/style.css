@@ -510,3 +510,79 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
   border-color: #1a4d35;
 }
 .chat-popup-empty { font-size: 0.8rem; color: #4a5568; }
+
+/* ── 房间大厅 ── */
+.rooms-create-panel { margin-bottom: 1rem; }
+.rooms-hint { color: #9aa3b5; font-size: 0.88rem; margin: 0 0 0.75rem; }
+
+.btn-create-room {
+  width: 100%;
+  background: #14532d; color: #e8eaef; border: 1px solid #16a34a;
+  border-radius: 8px; padding: 0.6rem 1.1rem; font-size: 1rem; font-weight: 600;
+  cursor: pointer; transition: background 0.15s;
+}
+.btn-create-room:hover { background: #166534; }
+
+.rooms-join-row { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.room-code-input {
+  flex: 1; background: #0f1219; border: 1px solid #2a3145;
+  border-radius: 8px; color: #fbbf24; font-size: 1.2rem; font-weight: 700;
+  padding: 0.5rem 0.8rem; outline: none; text-transform: uppercase;
+  letter-spacing: 0.2em; font-family: ui-monospace, monospace;
+  transition: border-color 0.15s;
+}
+.room-code-input:focus { border-color: #4f6ef3; }
+.room-code-input::placeholder { color: #4a5568; font-weight: normal; letter-spacing: normal; font-size: 0.9rem; }
+
+.btn-join-code {
+  background: #3b5bdb; color: #fff; border: none;
+  border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.95rem;
+  font-weight: 600; cursor: pointer; transition: background 0.15s; white-space: nowrap;
+}
+.btn-join-code:hover:not(:disabled) { background: #4f6ef3; }
+.btn-join-code:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.rooms-refreshing { font-size: 0.72rem; color: #9aa3b5; font-weight: normal; margin-left: 0.4rem; }
+
+.rooms-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.rooms-empty { color: #9aa3b5; font-size: 0.88rem; margin: 0; text-align: center; padding: 0.5rem 0; }
+
+.room-row {
+  display: flex; align-items: center; gap: 0.75rem;
+  background: #141929; border: 1px solid #2a3145;
+  border-radius: 8px; padding: 0.55rem 0.75rem;
+  animation: fadeIn 0.2s ease;
+}
+.room-row-host { flex: 1; font-size: 0.9rem; color: #c6ccd8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room-row-id {
+  font-family: ui-monospace, monospace; font-size: 1rem;
+  font-weight: 700; letter-spacing: 0.15em; color: #fbbf24;
+}
+.btn-room-join {
+  background: #1e3a8a; color: #e8eaef; border: 1px solid #3b82f6;
+  border-radius: 6px; padding: 0.35rem 0.8rem; font-size: 0.88rem;
+  font-weight: 600; cursor: pointer; transition: background 0.15s; white-space: nowrap;
+}
+.btn-room-join:hover { background: #2d4fa0; }
+
+/* ── 邀请面板 ── */
+.invite-panel { text-align: center; }
+.invite-hint { color: #9aa3b5; font-size: 0.9rem; margin: 0 0 1rem; }
+.invite-code {
+  font-size: 3.5rem; font-weight: 800; letter-spacing: 0.3em;
+  color: #fbbf24; font-family: ui-monospace, monospace;
+  margin-bottom: 1.25rem; line-height: 1;
+}
+.invite-link-row { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; }
+.invite-link-input {
+  flex: 1; background: #0f1219; border: 1px solid #2a3145;
+  border-radius: 8px; color: #9aa3b5; font-size: 0.78rem;
+  padding: 0.5rem 0.75rem; outline: none;
+}
+.btn-copy-link {
+  background: #3b5bdb; color: #fff; border: none;
+  border-radius: 8px; padding: 0.5rem 1rem; font-size: 0.88rem;
+  font-weight: 600; cursor: pointer; transition: background 0.15s; white-space: nowrap;
+}
+.btn-copy-link:hover { background: #4f6ef3; }
+.invite-status { color: #9aa3b5; font-size: 0.88rem; margin: 0; }

@@ -53,7 +53,7 @@ export function initHome(profile?: Profile) {
           <span class="mode-name">对战王哲</span>
           <span class="mode-desc">单人挑战王哲</span>
         </a>
-        <a class="mode-card" href="?mode=online">
+        <a class="mode-card" href="?mode=rooms">
           <span class="mode-icon">🌐</span>
           <span class="mode-name">联机 PvP</span>
           <span class="mode-desc">与朋友在线对战</span>
