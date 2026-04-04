@@ -106,6 +106,7 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
             (s) => `
           <button class="btn-skill" ${!canInput || !afford(s.id) ? "disabled" : ""} data-skill="${s.id}">
             <span class="skill-name">${s.name}</span>
+            <span class="skill-dmg">🎲d6+${s.damageFlat}</span>
             <span class="skill-cost">⚡${s.cost} AP</span>
           </button>`,
           )

@@ -116,6 +116,7 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 }
 .btn-skill:hover:not(:disabled) { background: #2d4fa0; }
 .skill-name { font-weight: 600; }
+.skill-dmg { font-size: 0.8rem; color: #fcd34d; }
 .skill-cost { font-size: 0.78rem; color: #93c5fd; }
 
 .btn-new { background: #14532d; color: #e8eaef; border-color: #16a34a; width: 100%; }
