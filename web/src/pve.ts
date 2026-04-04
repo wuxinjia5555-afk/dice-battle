@@ -19,7 +19,7 @@ state = beginMatch(state, rng, DEFAULT_SKILLS);
 async function playRolls(app: HTMLElement, rolls: RollEvent[]): Promise<void> {
   for (const r of rolls) {
     if (r.kind === "skill_roll") {
-      await showDiceRoll(app, [r.skillRoll], `玩家${r.player} 攻击骰`, 4000);
+      await showDiceRoll(app, [r.skillRoll], `玩家${r.player} 攻击骰`, 2000);
     } else if (r.kind === "ap_roll") {
       await showDiceRoll(app, r.dice, `玩家${r.player} 行动力 · 第 ${r.majorRound} 会合`, 3000);
     }
