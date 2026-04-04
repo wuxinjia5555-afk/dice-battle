@@ -22,6 +22,7 @@ function faceHtml(v: number, t: string): string {
 }
 
 import type { Profile } from "./profile.js";
+import { initChat } from "./chat.js";
 
 export function initHome(profile?: Profile) {
   const app = document.querySelector<HTMLDivElement>("#app")!;
@@ -68,6 +69,13 @@ export function initHome(profile?: Profile) {
           <li>对手 <strong>HP 归零</strong>，或会合数耗尽时决出胜负</li>
         </ul>
       </details>
+
+      <div id="home-chat"></div>
     </div>
   `;
+
+  if (profile) {
+    const chatEl = app.querySelector<HTMLElement>("#home-chat")!;
+    initChat(chatEl, profile);
+  }
 }
