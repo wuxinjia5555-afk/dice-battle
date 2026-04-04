@@ -7,7 +7,7 @@ export function initHome() {
         <div class="dscene dscene-deco">
           <div class="dcube dcube-deco">
             <div class="dface dface-deco" style="transform:translateZ(40px)"><i style="grid-row:2;grid-column:2"></i></div>
-            <div class="dface dface-deco" style="transform:rotateY(180deg) translateZ(40px)"><i style="grid-row:1;grid-column:3"></i><i style="grid-row:3;grid-column:1"></i><i style="grid-row:1;grid-column:1"></i><i style="grid-row:3;grid-column:3"></i><i style="grid-row:2;grid-column:2"></i><i style="grid-row:2;grid-column:1"></i><i style="grid-row:2;grid-column:3"></i></div>
+            <div class="dface dface-deco" style="transform:rotateY(180deg) translateZ(40px)"><i style="grid-row:1;grid-column:1"></i><i style="grid-row:1;grid-column:3"></i><i style="grid-row:2;grid-column:1"></i><i style="grid-row:2;grid-column:3"></i><i style="grid-row:3;grid-column:1"></i><i style="grid-row:3;grid-column:3"></i></div>
             <div class="dface dface-deco" style="transform:rotateY(90deg) translateZ(40px)"><i style="grid-row:1;grid-column:3"></i><i style="grid-row:3;grid-column:1"></i></div>
             <div class="dface dface-deco" style="transform:rotateY(-90deg) translateZ(40px)"><i style="grid-row:1;grid-column:1"></i><i style="grid-row:1;grid-column:3"></i><i style="grid-row:2;grid-column:2"></i><i style="grid-row:3;grid-column:1"></i><i style="grid-row:3;grid-column:3"></i></div>
             <div class="dface dface-deco" style="transform:rotateX(90deg) translateZ(40px)"><i style="grid-row:1;grid-column:1"></i><i style="grid-row:1;grid-column:3"></i><i style="grid-row:3;grid-column:1"></i><i style="grid-row:3;grid-column:3"></i></div>
