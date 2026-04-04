@@ -6,8 +6,8 @@ import {
   applyAction,
   DEFAULT_SKILLS,
   makeRng,
-} from "../../engine/src/index.js";
-import type { GameAction, GameState } from "../../engine/src/index.js";
+} from "../../engine/dist/index.js";
+import type { GameAction, GameState } from "../../engine/dist/index.js";
 
 const PORT = Number(process.env.PORT) || 8787;
 
