@@ -18,7 +18,7 @@ const FACES = [
 
 function faceHtml(v: number, t: string): string {
   const dots = DOTS[v].map(([r,c]) => `<i style="grid-row:${r};grid-column:${c}"></i>`).join("");
-  return `<div class="dface dface-deco" style="transform:${t}">${dots}</div>`;
+  return `<div class="dface-deco" style="transform:${t}">${dots}</div>`;
 }
 
 export function initHome() {
