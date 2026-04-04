@@ -34,7 +34,7 @@ export function initHome() {
       </div>
 
       <div class="home-hero">
-        <h1 class="home-title">热座原型</h1>
+        <h1 class="home-title">王哲游戏</h1>
         <p class="home-sub">掷骰分配行动力 · 施法决出胜负</p>
       </div>
 
