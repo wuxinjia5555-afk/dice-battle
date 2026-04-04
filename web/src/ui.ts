@@ -82,7 +82,10 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
       : "";
 
   app.innerHTML = `
-    <h1>⚔️ 骰子对战 <span class="mode-label">${h.modeLabel}</span></h1>
+    <div class="top-bar">
+      <a class="btn-home" href="/">← 返回主页</a>
+      <h1>⚔️ 热座原型 <span class="mode-label">${h.modeLabel}</span></h1>
+    </div>
     <div class="round-info">第 <strong>${state.majorRound}</strong> 大会合</div>
 
     ${phaseText}

@@ -18,6 +18,24 @@ body { margin: 0 auto; padding: 1rem; max-width: 640px; }
 
 h1 { font-size: 1.4rem; margin: 0.5rem 0 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
 .mode-label { font-size: 0.9rem; color: #9aa3b5; font-weight: normal; }
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.25rem;
+}
+.btn-home {
+  font-size: 0.82rem;
+  color: #9aa3b5;
+  text-decoration: none;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid #2a3145;
+  border-radius: 6px;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+.btn-home:hover { color: #e8eaef; border-color: #4f6ef3; }
+.top-bar h1 { margin: 0; }
 .round-info { color: #9aa3b5; font-size: 0.9rem; margin-bottom: 1rem; }
 
 /* ── 玩家卡片 ── */
