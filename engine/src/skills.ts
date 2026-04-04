@@ -1,5 +1,5 @@
 import type { SkillDef } from "./types.js";
-import skillsJson from "./data/skills.json";
+import skillsJson from "./data/skills.json" with { type: "json" };
 
 const data = skillsJson as { skills: SkillDef[] };
 

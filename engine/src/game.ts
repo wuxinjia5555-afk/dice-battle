@@ -191,7 +191,7 @@ export function applyAction(
   state.currentActor = OTHER[actor];
   bumpSeq(state);
   checkWinner(state);
-  if (state.phase === "game_over") return state;
+  if (state.hp.A <= 0 || state.hp.B <= 0) return state;
   if (!canAffordAny("A", state, skills) && !canAffordAny("B", state, skills)) {
     pushLog(state, "双方均无法施放技能，结束本大会合");
     return endGrandRoundAndContinue(state, rng, skills);
