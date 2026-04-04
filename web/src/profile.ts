@@ -24,19 +24,35 @@ function saveProfile(p: Profile) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(p));
 }
 
+async function fetchWithRetry(url: string, options?: RequestInit, retries = 3): Promise<Response> {
+  for (let i = 0; i < retries; i++) {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      const res = await fetch(url, { ...options, signal: controller.signal });
+      clearTimeout(timer);
+      return res;
+    } catch {
+      if (i === retries - 1) throw new Error("网络连接失败，服务器可能正在唤醒，请稍候再试");
+      await new Promise((r) => setTimeout(r, 1500 * (i + 1)));
+    }
+  }
+  throw new Error("网络连接失败");
+}
+
 async function checkAvailable(name: string): Promise<boolean> {
-  const res = await fetch(`${httpBase}/nickname/check?name=${encodeURIComponent(name)}`);
+  const res = await fetchWithRetry(`${httpBase}/nickname/check?name=${encodeURIComponent(name)}`);
   const data = (await res.json()) as { available: boolean };
   return data.available;
 }
 
 async function registerNickname(nickname: string, uuid: string): Promise<{ ok: boolean; error?: string }> {
-  const res = await fetch(`${httpBase}/nickname/register`, {
+  const res = await fetchWithRetry(`${httpBase}/nickname/register`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ nickname, uuid }),
   });
-  const data = await res.json() as { ok?: boolean; error?: string };
+  const data = (await res.json()) as { ok?: boolean; error?: string };
   if (res.ok) return { ok: true };
   return { ok: false, error: data.error };
 }
@@ -104,8 +120,9 @@ export function ensureProfile(app: HTMLElement): Promise<Profile> {
           } else {
             setMsg("✗ 昵称已被使用", "#f87171");
           }
-        } catch {
-          setMsg("网络错误，请重试", "#f87171");
+        } catch (e: unknown) {
+          const msg2 = e instanceof Error ? e.message : "网络错误，请重试";
+          setMsg(msg2, "#f87171");
         }
       }, 500);
     });
