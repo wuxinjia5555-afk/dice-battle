@@ -135,17 +135,17 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 }
 
 .home-deco {
-  perspective: 400px;
 }
 .dscene-deco {
   width: 100px;
   height: 100px;
-  animation: slow-spin 10s linear infinite;
+  perspective: 400px;
 }
 .dcube-deco {
   width: 100px;
   height: 100px;
   transform-style: preserve-3d;
+  animation: slow-spin 10s linear infinite;
 }
 .dface-deco {
   position: absolute;
