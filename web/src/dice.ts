@@ -10,17 +10,16 @@ const DOTS: Record<number, [number, number][]> = {
 
 // 让第 N 面朝向观察者所需的骰子旋转角
 const SHOW_FACE: Record<number, { x: number; y: number }> = {
-  1: { x: 0,   y: 0   },  // 前
-  6: { x: 0,   y: 180 },  // 后
-  2: { x: 0,   y: -90 },  // 右
-  5: { x: 0,   y: 90  },  // 左
-  4: { x: 90,  y: 0   },  // 上
-  3: { x: -90, y: 0   },  // 下
+  1: { x: 0,   y: 0   },
+  6: { x: 0,   y: 180 },
+  2: { x: 0,   y: -90 },
+  5: { x: 0,   y: 90  },
+  4: { x: 90,  y: 0   },
+  3: { x: -90, y: 0   },
 };
 
-// 六个面的 CSS transform（骰子默认正视角）
 const FACES = [
-  { t: "translateZ(40px)",               v: 1 },
+  { t: "translateZ(40px)",                v: 1 },
   { t: "rotateY(180deg) translateZ(40px)", v: 6 },
   { t: "rotateY(90deg) translateZ(40px)",  v: 2 },
   { t: "rotateY(-90deg) translateZ(40px)", v: 5 },
@@ -45,10 +44,8 @@ async function animateOne(cube: HTMLElement, value: number, ms: number): Promise
   const settleMs = ms * 0.28;
   const t = SHOW_FACE[value];
 
-  // 随机旋转圈数（2~4 圈）
   const sX = 720 + Math.random() * 720;
   const sY = 720 + Math.random() * 720;
-  // 结束时对齐到目标面
   const fX = Math.round(sX / 360) * 360 + t.x;
   const fY = Math.round(sY / 360) * 360 + t.y;
 
@@ -71,32 +68,49 @@ async function animateOne(cube: HTMLElement, value: number, ms: number): Promise
 
 /**
  * 显示掷骰动画浮层。
- * @param app   游戏根元素（overlay 会追加进来）
- * @param values 骰子点数数组（已由引擎计算好）
- * @param label  浮层标题
- * @param ms     总动画时长（毫秒），默认 4000
+ * @param confirm  为 true 时先显示"掷骰子！"按钮，玩家点击后才开始动画
  */
 export async function showDiceRoll(
   app: HTMLElement,
   values: number[],
   label: string,
   ms = 4000,
+  options: { confirm?: boolean } = {},
 ): Promise<void> {
+  const sumText = values.length > 1
+    ? `🎲 ${values.join(" + ")} = <strong>${values.reduce((a, b) => a + b, 0)}</strong>`
+    : `🎲 ${values[0]}`;
+
   const overlay = document.createElement("div");
   overlay.className = "dice-overlay";
   overlay.innerHTML = `
     <div class="dice-card">
       <div class="dice-title">${label}</div>
-      <div class="dice-row">
+      <div class="dice-row${options.confirm ? " dice-pending" : ""}">
         ${values.map((_, i) => `<div class="dscene" data-i="${i}">${cubeHtml()}</div>`).join("")}
       </div>
-      <div class="dice-sum" style="opacity:0">
-        🎲 ${values.join(" + ")}${values.length > 1 ? ` = <strong>${values.reduce((a, b) => a + b, 0)}</strong>` : ""}
-      </div>
+      ${options.confirm
+        ? `<button class="btn-roll-confirm" id="btn-roll">🎲 掷骰子！</button>`
+        : ""}
+      <div class="dice-sum" style="opacity:0">${sumText}</div>
     </div>`;
   app.appendChild(overlay);
 
-  await new Promise<void>((r) => setTimeout(r, 200));
+  await new Promise<void>((r) => setTimeout(r, 150));
+
+  // 等待玩家点击确认
+  if (options.confirm) {
+    await new Promise<void>((resolve) => {
+      const btn = overlay.querySelector<HTMLButtonElement>("#btn-roll")!;
+      btn.addEventListener("click", () => {
+        btn.style.transition = "opacity 0.15s";
+        btn.style.opacity = "0";
+        setTimeout(() => btn.remove(), 150);
+        overlay.querySelector(".dice-row")!.classList.remove("dice-pending");
+        resolve();
+      }, { once: true });
+    });
+  }
 
   // 多颗骰子错开 150ms 依次落下
   const stagger = 150;

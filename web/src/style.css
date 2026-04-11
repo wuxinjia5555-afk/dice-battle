@@ -64,11 +64,20 @@ h1 { font-size: 1.4rem; margin: 0.5rem 0 0.25rem; display: flex; align-items: ce
 /* HP 条 */
 .hp-bar-bg { background: #2a3145; border-radius: 6px; height: 8px; overflow: hidden; margin-bottom: 0.4rem; }
 .hp-bar { height: 100%; border-radius: 6px; transition: width 0.4s ease; }
-.bar-a { background: #34d399; }
-.bar-b { background: #60a5fa; }
+/* 动态颜色 */
+.bar-green  { background: #34d399; }
+.bar-yellow { background: #fbbf24; }
+.bar-red    { background: #ef4444; }
+@keyframes hp-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.5; }
+}
+.bar-pulse { animation: hp-pulse 1.2s ease-in-out infinite; }
+
 .player-stats { font-size: 0.85rem; margin-bottom: 0.55rem; }
-.hp-a { color: #6ee7b7; }
-.hp-b { color: #93c5fd; }
+.hp-green  { color: #6ee7b7; }
+.hp-yellow { color: #fde68a; }
+.hp-red    { color: #fca5a5; }
 .stat-max { color: #6b7280; font-weight: normal; }
 
 /* AP 大显示 */
@@ -352,6 +361,85 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
   color: #fbbf24;
   min-height: 2rem;
 }
+
+/* ── 掷骰确认按钮 ── */
+@keyframes dice-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-6px); }
+}
+.dice-pending .dscene {
+  animation: dice-float 1.2s ease-in-out infinite;
+}
+.dice-pending .dscene:nth-child(2) { animation-delay: 0.2s; }
+.dice-pending .dscene:nth-child(3) { animation-delay: 0.4s; }
+
+.btn-roll-confirm {
+  margin: 0.5rem auto 0.25rem;
+  display: block;
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 0.65rem 2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 16px rgba(22,163,74,0.4);
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-roll-confirm:hover  { background: #15803d; transform: translateY(-1px); }
+.btn-roll-confirm:active { transform: translateY(1px); }
+
+/* ── 目标高亮 ── */
+.player-card {
+  position: relative; /* 确保 target-hint 能绝对定位 */
+}
+.target-highlight {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239,68,68,0.35) !important;
+  cursor: pointer;
+  animation: target-pulse 0.8s ease-in-out infinite;
+}
+@keyframes target-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(239,68,68,0.35); }
+  50%       { box-shadow: 0 0 0 7px rgba(239,68,68,0.15); }
+}
+.target-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(239, 68, 68, 0.12);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fca5a5;
+  pointer-events: none;
+  animation: fadeIn 0.15s ease;
+}
+
+/* ── 飘动数字 ── */
+@keyframes float-up {
+  0%   { opacity: 1;   transform: translateY(0)     scale(1); }
+  30%  { opacity: 1;   transform: translateY(-12px) scale(1.2); }
+  100% { opacity: 0;   transform: translateY(-44px) scale(0.9); }
+}
+.float-num {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  font-weight: 800;
+  pointer-events: none;
+  z-index: 50;
+  animation: float-up 1.2s ease forwards;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+}
+.float-damage { color: #f87171; }
+.float-heal   { color: #4ade80; }
 
 /* 3D 骰子 */
 .dscene {

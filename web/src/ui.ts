@@ -15,9 +15,16 @@ export type BoardHandlers = {
 
 const MAX_HP = 120;
 
-function hpBar(hp: number, cls: string): string {
+function hpBar(hp: number): string {
   const pct = Math.max(0, Math.min(100, (hp / MAX_HP) * 100));
-  return `<div class="hp-bar-bg"><div class="hp-bar ${cls}" style="width:${pct}%"></div></div>`;
+  const colorCls = pct > 60 ? "bar-green" : pct > 30 ? "bar-yellow" : "bar-red";
+  const pulseCls = pct <= 30 ? "bar-pulse" : "";
+  return `<div class="hp-bar-bg"><div class="hp-bar ${colorCls} ${pulseCls}" style="width:${pct}%"></div></div>`;
+}
+
+function hpTextCls(hp: number): string {
+  const pct = (hp / MAX_HP) * 100;
+  return pct > 60 ? "hp-green" : pct > 30 ? "hp-yellow" : "hp-red";
 }
 
 function playerCard(
@@ -25,8 +32,6 @@ function playerCard(
   hp: number,
   ap: number,
   isActor: boolean,
-  hpCls: string,
-  barCls: string,
   name: string,
 ): string {
   return `
@@ -35,9 +40,9 @@ function playerCard(
         <span class="player-name">${name}</span>
         ${isActor ? '<span class="turn-badge">行动中</span>' : ""}
       </div>
-      ${hpBar(hp, barCls)}
+      ${hpBar(hp)}
       <div class="player-stats">
-        <span class="${hpCls}">HP <strong>${Math.max(0, hp)}</strong> <span class="stat-max">/ ${MAX_HP}</span></span>
+        <span class="${hpTextCls(hp)}">HP <strong>${Math.max(0, hp)}</strong> <span class="stat-max">/ ${MAX_HP}</span></span>
       </div>
       <div class="ap-display">
         <span class="ap-icon">⚡</span>
@@ -79,7 +84,7 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
       : "";
 
   const phaseText = over
-    ? `<div class="result-banner">${state.winner === null ? "⚖️ 平局" : `🏆 玩家 ${state.winner} 获胜！`}</div>`
+    ? `<div class="result-banner">${state.winner === null ? "⚖️ 平局" : `🏆 ${state.winner === "A" ? names.A : names.B} 获胜！`}</div>`
     : !state.grandRoundActive
       ? `<div class="phase-info">等待下一大会合…</div>`
       : "";
@@ -94,9 +99,9 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
     ${phaseText}
 
     <div class="players-row">
-      ${playerCard("A", state.hp.A, state.ap.A, actor === "A", "hp-a", "bar-a", names.A)}
+      ${playerCard("A", state.hp.A, state.ap.A, actor === "A", names.A)}
       <div class="vs">VS</div>
-      ${playerCard("B", state.hp.B, state.ap.B, actor === "B", "hp-b", "bar-b", names.B)}
+      ${playerCard("B", state.hp.B, state.ap.B, actor === "B", names.B)}
     </div>
 
     ${waitMsg}
@@ -166,4 +171,52 @@ export function mountBoard(app: HTMLElement, h: BoardHandlers): void {
   if (h.onNewGame) {
     app.querySelector("#new-game")?.addEventListener("click", () => h.onNewGame?.());
   }
+}
+
+/** 高亮目标卡片，等待玩家点击后 resolve */
+export function waitForTarget(
+  app: HTMLElement,
+  target: "A" | "B",
+  label: string,
+): Promise<void> {
+  return new Promise<void>((resolve) => {
+    const card = app.querySelector<HTMLElement>(`[data-player="${target}"]`);
+    if (!card) { resolve(); return; }
+
+    card.classList.add("target-highlight");
+
+    const hint = document.createElement("div");
+    hint.className = "target-hint";
+    hint.textContent = label;
+    card.appendChild(hint);
+
+    card.addEventListener(
+      "click",
+      () => {
+        card.classList.remove("target-highlight");
+        hint.remove();
+        resolve();
+      },
+      { once: true },
+    );
+  });
+}
+
+/** 在玩家卡片上显示飘动数字（伤害/治疗） */
+export function showFloatingNumber(
+  app: HTMLElement,
+  player: "A" | "B",
+  amount: number,
+  type: "damage" | "heal",
+): void {
+  if (amount <= 0) return;
+  const card = app.querySelector<HTMLElement>(`[data-player="${player}"]`);
+  if (!card) return;
+
+  const el = document.createElement("div");
+  el.className = `float-num float-${type}`;
+  el.textContent = type === "damage" ? `-${amount}` : `+${amount}`;
+  card.appendChild(el);
+
+  el.addEventListener("animationend", () => el.remove(), { once: true });
 }

@@ -1,6 +1,6 @@
 import type { GameState, GameAction, RollEvent } from "@dice-battle/engine";
 import type { Profile } from "./profile.js";
-import { mountBoard } from "./ui.js";
+import { mountBoard, waitForTarget, showFloatingNumber } from "./ui.js";
 import { showDiceRoll } from "./dice.js";
 
 const wsUrl = import.meta.env.VITE_WS_URL ?? "ws://localhost:8787";
@@ -18,13 +18,18 @@ function sendAction(action: GameAction) {
   ws.send(JSON.stringify({ type: "action", action, seq }));
 }
 
-async function playRolls(app: HTMLElement, rolls: RollEvent[]): Promise<void> {
+async function playRolls(
+  app: HTMLElement,
+  rolls: RollEvent[],
+  myRole?: "A" | "B",
+): Promise<void> {
   for (const r of rolls) {
+    const confirm = myRole != null && r.player === myRole;
     const name = r.player === "A" ? nicknames.A : nicknames.B;
     if (r.kind === "skill_roll") {
-      await showDiceRoll(app, [r.skillRoll], `${name} 攻击骰`, 2000);
+      await showDiceRoll(app, [r.skillRoll], `${name} 攻击骰`, 2000, { confirm });
     } else if (r.kind === "ap_roll") {
-      await showDiceRoll(app, r.dice, `${name} 行动力 · 第 ${r.majorRound} 会合`, 3000);
+      await showDiceRoll(app, r.dice, `${name} 行动力 · 第 ${r.majorRound} 会合`, 3000, { confirm });
     }
   }
 }
@@ -58,7 +63,6 @@ function renderInvite(app: HTMLElement, roomId: string) {
 }
 
 export function initOnline(profile?: Profile, roomId?: string) {
-  // 重置模块级状态（支持同一页面多次调用）
   state = null;
   role = null;
   ws = null;
@@ -92,23 +96,48 @@ export function initOnline(profile?: Profile, roomId?: string) {
         role = msg.role;
         serverRoomId = msg.roomId ?? null;
         render();
+        return;
       }
 
       if (msg.type === "state_update") {
         nicknames = msg.nicknames;
-        const prevSeq = lastSeenSeq;
-        const newRolls = msg.rolls.filter((_, i) =>
-          prevSeq === -1 ? false : i >= msg.rolls.length - (msg.state.actionSeq - prevSeq),
-        );
+        const prevHp = state ? { ...state.hp } : null;
+
+        // 计算本次新增的 rolls
+        const prevRollCount = lastSeenSeq === -1 ? msg.rolls.length : msg.rolls.length - (msg.state.actionSeq - lastSeenSeq);
+        const newRolls = lastSeenSeq === -1 ? [] : msg.rolls.slice(Math.max(0, prevRollCount));
         lastSeenSeq = msg.state.actionSeq;
         state = msg.state;
 
         if (newRolls.length > 0) {
-          render();
-          void playRolls(app, newRolls).then(() => render());
+          void (async () => {
+            // 播放骰子（自己的需确认，对手的自动）
+            await playRolls(app, newRolls, role ?? undefined);
+
+            // 如果是自己发动的技能攻击，点击对手确认
+            const ownSkill = role && newRolls.find(
+              (r) => r.kind === "skill_roll" && r.player === role,
+            );
+            if (ownSkill && role) {
+              const target = role === "A" ? "B" : "A";
+              await waitForTarget(app, target, "⚔️ 点击攻击！");
+            }
+
+            render();
+
+            // 显示伤害飘字
+            if (prevHp && role) {
+              const target = role === "A" ? "B" : "A";
+              const dmg = prevHp[target] - state!.hp[target];
+              if (dmg > 0) showFloatingNumber(app, target, dmg, "damage");
+              const heal = state!.hp[role] - prevHp[role];
+              if (heal > 0) showFloatingNumber(app, role, heal, "heal");
+            }
+          })();
         } else {
           render();
         }
+        return;
       }
 
       if (msg.type === "opponent_left") {
@@ -118,6 +147,7 @@ export function initOnline(profile?: Profile, roomId?: string) {
             <a class="btn-home" href="/?mode=rooms" style="display:inline-block;margin-top:0.5rem">返回大厅</a>
           </div>
         `;
+        return;
       }
 
       if (msg.type === "error") {
@@ -132,7 +162,6 @@ export function initOnline(profile?: Profile, roomId?: string) {
   });
 
   ws.addEventListener("close", () => {
-    // 只在游戏进行时才提示断线（非正常关闭）
     if (state && state.phase === "playing") {
       app.innerHTML = `<p class="panel" style="text-align:center">连接已断开。<a href="/">返回首页</a></p>`;
     }
@@ -140,7 +169,6 @@ export function initOnline(profile?: Profile, roomId?: string) {
 
   function render(opts?: { animHit?: "A" | "B" }) {
     if (!state || !role) {
-      // 等待对手加入：role=A 时显示邀请码
       if (role === "A" && serverRoomId) {
         renderInvite(app, serverRoomId);
       } else if (!role) {
