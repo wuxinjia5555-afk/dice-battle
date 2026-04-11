@@ -322,32 +322,33 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 /* ── 骰子浮层 ── */
 .dice-overlay {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 200;
-  animation: slideUp 0.25s ease;
   pointer-events: all;
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  animation: slideInRight 0.25s ease;
 }
-@keyframes slideUp {
-  from { transform: translateY(60px); opacity: 0; }
-  to   { transform: translateY(0);    opacity: 1; }
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateY(-50%) translateX(24px); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0);    }
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 .dice-card {
   background: #1a1f2e;
-  border: 1px solid #3d4d6b;
-  border-top: 2px solid #4f6ef3;
-  border-radius: 20px 20px 0 0;
-  padding: 1.5rem 2rem 1.75rem;
+  border: 1px solid #4f6ef3;
+  border-radius: 16px;
+  padding: 1.25rem 1rem 1.5rem;
   text-align: center;
-  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
-  width: 100%;
-  max-width: 640px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(79,110,243,0.2);
+  width: 190px;
+}
+/* 骰子缩小以适应侧栏宽度 */
+.dice-overlay .dice-row {
+  transform: scale(0.78);
+  transform-origin: center top;
+  margin-bottom: -0.25rem;
 }
 .dice-title {
   font-size: 0.85rem;
