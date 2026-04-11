@@ -60,6 +60,20 @@ export function initHome(profile?: Profile) {
         </a>
       </div>
 
+      <div class="home-section-title">⚔️ 战棋模式（新）</div>
+      <div class="home-modes">
+        <a class="mode-card mode-card-new" href="?mode=tactical-pve">
+          <span class="mode-icon">🗺️</span>
+          <span class="mode-name">战棋 vs 王哲</span>
+          <span class="mode-desc">5×5地图 · 走位对战</span>
+        </a>
+        <a class="mode-card mode-card-new" href="?mode=tactical-hotseat">
+          <span class="mode-icon">🎮</span>
+          <span class="mode-name">战棋热座</span>
+          <span class="mode-desc">5×5地图 · 1v1</span>
+        </a>
+      </div>
+
       <details class="how-to">
         <summary>如何游玩 ▾</summary>
         <ul>
