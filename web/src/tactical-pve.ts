@@ -85,6 +85,7 @@ export function initTacticalPvE() {
         applyTactical(state, { type: "pass" }, rng);
         render();
         await runAiTurn();
+        render();
       },
       onNewGame: async () => {
         pendingMove = null;
@@ -127,8 +128,8 @@ export function initTacticalPvE() {
       } else if (action.type === "move") {
         await new Promise<void>(r => setTimeout(r, 450));
       } else {
-        // pass
-        break;
+        // pass — loop back so !grandRoundActive check can start the next round if needed
+        continue;
       }
     }
   }
