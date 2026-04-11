@@ -322,25 +322,32 @@ button:disabled { opacity: 0.4; cursor: not-allowed; }
 /* ── 骰子浮层 ── */
 .dice-overlay {
   position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.78);
+  bottom: 0;
+  left: 0;
+  right: 0;
   display: flex;
-  align-items: center;
   justify-content: center;
   z-index: 200;
-  animation: fadeIn 0.2s ease;
+  animation: slideUp 0.25s ease;
   pointer-events: all;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+@keyframes slideUp {
+  from { transform: translateY(60px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
 }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 .dice-card {
   background: #1a1f2e;
   border: 1px solid #3d4d6b;
-  border-radius: 20px;
-  padding: 2rem 2.5rem;
+  border-top: 2px solid #4f6ef3;
+  border-radius: 20px 20px 0 0;
+  padding: 1.5rem 2rem 1.75rem;
   text-align: center;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
-  min-width: 200px;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 640px;
 }
 .dice-title {
   font-size: 0.85rem;
