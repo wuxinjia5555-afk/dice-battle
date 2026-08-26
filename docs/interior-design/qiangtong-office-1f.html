@@ -1,0 +1,885 @@
+<title>强通机械一层装修方案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@500;700;900&display=swap">
+
+<style>
+:root{
+  --ground:#EFEDE8;
+  --sheet:#FBFAF7;
+  --sheet-2:#F3F1EC;
+  --ink:#16191C;
+  --ink-2:#3A4046;
+  --muted:#6E7276;
+  --hair:#C9C6BE;
+  --hair-soft:#DEDBD4;
+  --pri:#0E6E7A;
+  --pri-soft:#D6E5E6;
+  --mark:#C4442E;
+  --mark-soft:#F0DCD6;
+
+  --z-office:#DDE7E4;
+  --z-recep:#E8E2D2;
+  --z-meet:#D5E3EA;
+  --z-lobby:#EFE4D6;
+  --z-core:#E6E7E3;
+  --z-serv:#DFE4E6;
+  --z-wall:#20262B;
+  --z-glass:#0E6E7A;
+
+  --shadow:0 1px 2px rgba(22,25,28,.06),0 8px 28px -12px rgba(22,25,28,.18);
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+  --ground:#101315;
+  --sheet:#181C1F;
+  --sheet-2:#1F2427;
+  --ink:#E9E7E2;
+  --ink-2:#C2C6C8;
+  --muted:#8B9195;
+  --hair:#343A3E;
+  --hair-soft:#282D31;
+  --pri:#5FBFC9;
+  --pri-soft:#1B3A3E;
+  --mark:#F0755C;
+  --mark-soft:#3B221C;
+
+  --z-office:#22312F;
+  --z-recep:#302C22;
+  --z-meet:#1F2E36;
+  --z-lobby:#332A20;
+  --z-core:#242826;
+  --z-serv:#1E2528;
+  --z-wall:#C9CDD0;
+  --z-glass:#5FBFC9;
+
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -14px rgba(0,0,0,.8);
+}
+}
+:root[data-theme="dark"]{
+  --ground:#101315;
+  --sheet:#181C1F;
+  --sheet-2:#1F2427;
+  --ink:#E9E7E2;
+  --ink-2:#C2C6C8;
+  --muted:#8B9195;
+  --hair:#343A3E;
+  --hair-soft:#282D31;
+  --pri:#5FBFC9;
+  --pri-soft:#1B3A3E;
+  --mark:#F0755C;
+  --mark-soft:#3B221C;
+
+  --z-office:#22312F;
+  --z-recep:#302C22;
+  --z-meet:#1F2E36;
+  --z-lobby:#332A20;
+  --z-core:#242826;
+  --z-serv:#1E2528;
+  --z-wall:#C9CDD0;
+  --z-glass:#5FBFC9;
+
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 10px 30px -14px rgba(0,0,0,.8);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-weight:400;
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 96px}
+
+/* ---------- title block ---------- */
+.titleblock{
+  border-bottom:2px solid var(--ink);
+  padding:44px 0 0;
+  margin-bottom:40px;
+}
+.tb-eyebrow{
+  font-family:"IBM Plex Mono",ui-monospace,monospace;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--mark);font-weight:500;
+}
+.tb-title{
+  font-family:"Noto Serif SC",Georgia,serif;
+  font-weight:900;
+  font-size:clamp(30px,5.2vw,50px);
+  line-height:1.14;
+  letter-spacing:-.01em;
+  margin:14px 0 6px;
+  text-wrap:balance;
+}
+.tb-sub{color:var(--muted);font-size:15px;margin:0 0 26px;max-width:62ch}
+.tb-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));
+  border-top:1px solid var(--hair);
+}
+.tb-cell{
+  padding:12px 16px 14px 0;
+  border-right:1px solid var(--hair-soft);
+}
+.tb-cell:last-child{border-right:0}
+.tb-k{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px;
+}
+.tb-v{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+.tb-v em{font-style:normal;color:var(--mark)}
+
+/* ---------- sheets ---------- */
+.sheet{margin:0 0 56px}
+.sheet-head{
+  display:flex;align-items:baseline;gap:14px;
+  border-bottom:1px solid var(--ink);
+  padding-bottom:8px;margin-bottom:22px;
+}
+.sheet-no{
+  font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;
+  color:var(--mark);letter-spacing:.05em;
+}
+.sheet-title{
+  font-family:"Noto Serif SC",Georgia,serif;font-weight:700;
+  font-size:22px;margin:0;letter-spacing:.01em;
+}
+.sheet-note{margin-left:auto;font-size:12px;color:var(--muted);font-family:"IBM Plex Mono",monospace}
+.lead{max-width:66ch;color:var(--ink-2);margin:0 0 22px}
+
+/* ---------- cards / findings ---------- */
+.findings{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.f{
+  background:var(--sheet);border:1px solid var(--hair-soft);
+  border-left:3px solid var(--mark);
+  padding:14px 16px;border-radius:2px;
+}
+.f h4{
+  margin:0 0 5px;font-size:14px;font-weight:700;
+  display:flex;gap:8px;align-items:baseline;
+}
+.f h4 span{font-family:"IBM Plex Mono",monospace;color:var(--mark);font-size:11px}
+.f p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.65}
+.f .fix{
+  margin-top:9px;padding-top:9px;border-top:1px dashed var(--hair);
+  font-size:13px;color:var(--pri);font-weight:500;
+}
+
+/* ---------- drawing sheet ---------- */
+.plate{
+  background:var(--sheet);
+  border:1px solid var(--hair);
+  box-shadow:var(--shadow);
+  padding:18px;
+  border-radius:2px;
+  margin:0 0 18px;
+}
+.plate-scroll{overflow-x:auto}
+.plate svg{display:block;min-width:820px;width:100%;height:auto}
+.plate-cap{
+  display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;
+  border-top:1px solid var(--hair-soft);margin-top:14px;padding-top:11px;
+  font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);
+}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 0}
+.lg{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2)}
+.sw{width:16px;height:12px;border:1px solid var(--hair);border-radius:1px;flex:none}
+.sw.mk{background:transparent;border:1.5px dashed var(--mark)}
+
+/* ---------- tables ---------- */
+.tablewrap{overflow-x:auto;background:var(--sheet);border:1px solid var(--hair-soft);border-radius:2px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:13.5px}
+caption{
+  text-align:left;padding:12px 16px 0;font-size:12px;color:var(--muted);
+  font-family:"IBM Plex Mono",monospace;letter-spacing:.05em;
+}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--hair-soft);vertical-align:top}
+thead th{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:500;
+  border-bottom:1px solid var(--hair);white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:0}
+.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700;background:var(--sheet-2)}
+.new{color:var(--mark);font-weight:500}
+.dim{color:var(--muted)}
+.rowspec td:first-child{font-weight:500}
+
+/* ---------- stats ---------- */
+.stats{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));background:var(--hair-soft);border:1px solid var(--hair-soft);margin:0 0 24px}
+.st{background:var(--sheet);padding:14px 16px}
+.st b{display:block;font-family:"IBM Plex Mono",monospace;font-size:25px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.st b small{font-size:13px;font-weight:400;color:var(--muted);margin-left:3px}
+.st span{font-size:12px;color:var(--muted);display:block;margin-top:2px}
+.st.hi b{color:var(--mark)}
+
+/* ---------- notes ---------- */
+.callout{
+  background:var(--mark-soft);border:1px solid var(--mark);
+  padding:14px 18px;border-radius:2px;margin:22px 0 0;
+}
+.callout h4{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--mark)}
+.callout p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.callout ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;color:var(--ink-2)}
+.callout li{margin:3px 0}
+
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks li{
+  display:flex;gap:12px;background:var(--sheet);border:1px solid var(--hair-soft);
+  padding:12px 15px;border-radius:2px;font-size:13.5px;
+}
+.checks .n{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--pri);
+  font-weight:600;flex:none;padding-top:2px;
+}
+.checks strong{display:block;font-size:14px;margin-bottom:2px}
+.checks span.q{color:var(--ink-2)}
+
+.mep{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.mep section{background:var(--sheet);border:1px solid var(--hair-soft);padding:15px 17px;border-radius:2px}
+.mep h4{
+  margin:0 0 8px;font-size:12px;font-family:"IBM Plex Mono",monospace;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--pri);font-weight:600;
+}
+.mep ul{margin:0;padding-left:17px;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.mep li{margin:4px 0}
+
+footer{
+  border-top:1px solid var(--hair);margin-top:56px;padding-top:18px;
+  font-size:12px;color:var(--muted);font-family:"IBM Plex Mono",monospace;
+  display:flex;flex-wrap:wrap;gap:6px 24px;
+}
+a{color:var(--pri)}
+@media (max-width:640px){
+  .tb-cell{border-right:0;border-bottom:1px solid var(--hair-soft)}
+  .plate{padding:10px}
+}
+</style>
+
+<div class="wrap">
+
+<header class="titleblock">
+  <div class="tb-eyebrow">Interior fit-out proposal · Level 1</div>
+  <h1 class="tb-title">无锡强通机械办公楼<br>一层室内装修方案</h1>
+  <p class="tb-sub">依据甲方提供的《无锡强通机械办公室 1F 平面图》编制。含现状核算、平面优化、装饰做法与造价分项，控制指标 1200 元/㎡。</p>
+  <div class="tb-grid">
+    <div class="tb-cell"><span class="tb-k">图别</span><span class="tb-v">平面布置 / 方案阶段</span></div>
+    <div class="tb-cell"><span class="tb-k">楼层</span><span class="tb-v">1F（共 4 层）</span></div>
+    <div class="tb-cell"><span class="tb-k">建筑面积</span><span class="tb-v">约 172 ㎡</span></div>
+    <div class="tb-cell"><span class="tb-k">造价指标</span><span class="tb-v">1200 元/㎡</span></div>
+    <div class="tb-cell"><span class="tb-k">总控金额</span><span class="tb-v"><em>20.66 万元</em></span></div>
+    <div class="tb-cell"><span class="tb-k">日期</span><span class="tb-v">2026.08</span></div>
+  </div>
+</header>
+
+<!-- ============ 01 ============ -->
+<section class="sheet">
+  <div class="sheet-head">
+    <span class="sheet-no">01</span>
+    <h2 class="sheet-title">现状核算与问题诊断</h2>
+    <span class="sheet-note">尺寸取自原图轴线标注</span>
+  </div>
+
+  <p class="lead">一层为「北侧办公带 20500 × 7720 ＋ 东侧楼梯卫生间翼」的 L 形平面。原图已布置车间办公室 12 个工位、13.6㎡ 接待室与 45㎡ 前厅，交通核（电梯＋楼梯）居东。整体骨架合理，但有六处功能配置值得调整。</p>
+
+  <div class="stats">
+    <div class="st"><b>172<small>㎡</small></b><span>一层建筑面积（估算）</span></div>
+    <div class="st"><b>12<small>位</small></b><span>现有工位数</span></div>
+    <div class="st hi"><b>45<small>㎡</small></b><span>前厅面积，占一层 26%</span></div>
+    <div class="st hi"><b>1<small>处</small></b><span>卫生间，男女共用</span></div>
+  </div>
+
+  <div class="tablewrap" style="margin-bottom:24px">
+    <table>
+      <caption>面积核算（轴线面积，㎡）</caption>
+      <thead><tr><th>空间</th><th class="num">现状</th><th class="num">本方案</th><th>变化说明</th></tr></thead>
+      <tbody>
+        <tr><td>车间办公室</td><td class="num">58.0</td><td class="num">58.0</td><td>工位数不变，南侧闲置带补功能</td></tr>
+        <tr><td>接待室</td><td class="num">13.6</td><td class="num">13.6</td><td>保留，隔断与设备升级</td></tr>
+        <tr><td>前厅</td><td class="num">45.0</td><td class="num">24.3</td><td class="new">拆分，保留形象接待功能</td></tr>
+        <tr><td>会议室</td><td class="num dim">—</td><td class="num">17.6</td><td class="new">新增，10–12 人</td></tr>
+        <tr><td>电梯厅 · 收发</td><td class="num">15.2</td><td class="num">15.2</td><td>增设更衣缓冲</td></tr>
+        <tr><td>楼梯间</td><td class="num">16.7</td><td class="num">16.7</td><td>—</td></tr>
+        <tr><td>储藏室</td><td class="num">4.1</td><td class="num">4.1</td><td class="new">并入一层弱电机柜</td></tr>
+        <tr><td>卫生间 · 洗手</td><td class="num">17.0</td><td class="num">17.0</td><td class="new">男女分设</td></tr>
+        <tr class="tot"><td>合计</td><td class="num">169.6</td><td class="num">166.5</td><td>差额 3.1 ㎡为新增隔墙占位</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="findings">
+    <div class="f">
+      <h4><span>问题 1</span>前厅 45㎡ 功能单一</h4>
+      <p>占一层面积的 26%，南墙 5580 为形象墙、北墙实墙、进深 7.72m 且无外窗，仅承担通过与形象展示。</p>
+      <p class="fix">→ 北侧划出 17.6㎡ 会议室，前厅保留 24.3㎡。</p>
+    </div>
+    <div class="f">
+      <h4><span>问题 2</span>接待能力仅 6 人</h4>
+      <p>一层唯一的洽谈空间是 13.6㎡ 接待室（1000×2000 桌，6 座），机械行业常见的客户验机、招标交流、供应商评审均无处安排。</p>
+      <p class="fix">→ 新增 10–12 人会议室，接待能力 6 → 18 人。</p>
+    </div>
+    <div class="f">
+      <h4><span>问题 3</span>卫生间男女共用</h4>
+      <p>4 个蹲位 ＋ 2 个小便斗 ＋ 1 个洗手盆，共用一扇门、无前室。对内影响员工体验，对外影响来访客户观感。</p>
+      <p class="fix">→ 男女分设，共用洗手前室，台盆增至 2 个。</p>
+    </div>
+    <div class="f">
+      <h4><span>问题 4</span>办公室南侧 15㎡ 闲置</h4>
+      <p>车间办公室工位区外，南侧 1940 进深带（7560 长）仅沿墙布置文印柜与茶水柜，中部约 15㎡ 无实际功能。</p>
+      <p class="fix">→ 布主管位、Ø1200 讨论桌与生产看板。</p>
+    </div>
+    <div class="f">
+      <h4><span>问题 5</span>车间与办公无缓冲</h4>
+      <p>南墙直接开门连通车间，机加工现场的油污、切削液、噪音与铁屑会被直接带入办公区，地毯与浅色地面会迅速失效。</p>
+      <p class="fix">→ 电梯厅设更衣鞋柜、除尘地垫与门禁，做过渡。</p>
+    </div>
+    <div class="f">
+      <h4><span>问题 6</span>图上未见对外主入口</h4>
+      <p>一层平面中，前厅南墙为整面形象墙、北墙与东墙均为实墙，仅有一处通往车间的单开门与卫生间翼南端的室外台阶。客户从哪个门进入无法从图纸判定。</p>
+      <p class="fix">→ 需现场确认，该点直接决定前台朝向与动线。</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <h4>关于此方案的一个前提</h4>
+    <p>问题 6 尚未澄清前，本方案按「客户由西侧电梯厅进入前厅」布置前台朝向。若实际主入口在东侧或南侧，前台、等候区与形象墙的相对关系需要镜像调整，但面积划分、造价与做法均不受影响。</p>
+  </div>
+</section>
+
+<!-- ============ 02 ============ -->
+<section class="sheet">
+  <div class="sheet-head">
+    <span class="sheet-no">02</span>
+    <h2 class="sheet-title">一层平面布置方案</h2>
+    <span class="sheet-note">示意图 · 尺寸以现场复核为准</span>
+  </div>
+
+  <div class="plate">
+    <div class="plate-scroll">
+    <svg viewBox="-1900 -2000 24800 16600" role="img" aria-label="无锡强通机械办公楼一层平面布置方案图">
+      <defs>
+        <pattern id="hatch" width="220" height="220" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <line x1="0" y1="0" x2="0" y2="220" stroke="var(--z-wall)" stroke-width="55" opacity=".45"/>
+        </pattern>
+        <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,1 L10,5 L0,9 z" fill="var(--pri)"/>
+        </marker>
+      </defs>
+
+      <g font-family="'IBM Plex Mono','Noto Sans SC',monospace">
+
+      <!-- ===== zone fills ===== -->
+      <rect x="180" y="180" width="7560" height="7540" fill="var(--z-office)"/>
+      <rect x="7920" y="180" width="3920" height="3480" fill="var(--z-recep)"/>
+      <rect x="7920" y="3840" width="3920" height="3880" fill="var(--z-core)"/>
+      <rect x="12020" y="180" width="5630" height="3120" fill="var(--z-meet)"/>
+      <rect x="12020" y="3420" width="5630" height="4300" fill="var(--z-lobby)"/>
+      <rect x="17830" y="180" width="2700" height="6200" fill="var(--z-core)"/>
+      <rect x="17830" y="6560" width="2700" height="1160" fill="var(--z-serv)"/>
+      <rect x="17290" y="7900" width="3240" height="4090" fill="var(--z-serv)"/>
+
+      <!-- ===== structural walls ===== -->
+      <g fill="var(--z-wall)">
+        <!-- outer envelope, L shape -->
+        <rect x="0" y="0" width="20710" height="180"/>
+        <rect x="20530" y="0" width="180" height="12170"/>
+        <rect x="17110" y="11990" width="3600" height="180"/>
+        <rect x="17110" y="7720" width="180" height="4270"/>
+        <rect x="0" y="7720" width="17290" height="180"/>
+        <rect x="0" y="0" width="180" height="7900"/>
+        <!-- internal bay partitions -->
+        <rect x="7740" y="180" width="180" height="7540"/>
+        <rect x="11840" y="180" width="180" height="7540"/>
+        <rect x="17650" y="180" width="180" height="7540"/>
+        <!-- reception south wall -->
+        <rect x="7920" y="3660" width="3920" height="180"/>
+        <!-- stair / store wall -->
+        <rect x="17830" y="6380" width="2700" height="180"/>
+        <!-- toilet block -->
+        <rect x="18490" y="7900" width="120" height="4090"/>
+        <rect x="18610" y="9900" width="1920" height="120"/>
+      </g>
+
+      <!-- columns -->
+      <g fill="var(--z-wall)">
+        <rect x="7680" y="120" width="300" height="300"/><rect x="11780" y="120" width="300" height="300"/>
+        <rect x="17590" y="120" width="300" height="300"/><rect x="120" y="120" width="300" height="300"/>
+        <rect x="120" y="7480" width="300" height="300"/><rect x="7680" y="7480" width="300" height="300"/>
+        <rect x="11780" y="7480" width="300" height="300"/><rect x="17590" y="7480" width="300" height="300"/>
+        <rect x="17590" y="6260" width="300" height="300"/>
+      </g>
+
+      <!-- ===== windows (existing) ===== -->
+      <g stroke="var(--sheet)" stroke-width="180">
+        <line x1="700" y1="90" x2="3100" y2="90"/><line x1="3700" y1="90" x2="6900" y2="90"/>
+        <line x1="8900" y1="90" x2="11400" y2="90"/><line x1="18300" y1="90" x2="20200" y2="90"/>
+        <line x1="90" y1="900" x2="90" y2="3300"/><line x1="90" y1="4100" x2="90" y2="5900"/>
+        <line x1="3600" y1="7810" x2="6300" y2="7810"/>
+      </g>
+      <g stroke="var(--z-wall)" stroke-width="55" fill="none">
+        <line x1="700" y1="90" x2="3100" y2="90"/><line x1="3700" y1="90" x2="6900" y2="90"/>
+        <line x1="8900" y1="90" x2="11400" y2="90"/><line x1="18300" y1="90" x2="20200" y2="90"/>
+        <line x1="90" y1="900" x2="90" y2="3300"/><line x1="90" y1="4100" x2="90" y2="5900"/>
+        <line x1="3600" y1="7810" x2="6300" y2="7810"/>
+      </g>
+
+      <!-- ===== door openings (cut through walls) ===== -->
+      <g stroke="var(--sheet)" stroke-width="200">
+        <line x1="7830" y1="4900" x2="7830" y2="5800"/>   <!-- office -> core -->
+        <line x1="11150" y1="3750" x2="11750" y2="3750"/> <!-- reception -> core -->
+        <line x1="9000" y1="7810" x2="9900" y2="7810"/>   <!-- core -> workshop -->
+        <line x1="12110" y1="3450" x2="12110" y2="3450"/>
+        <line x1="17740" y1="5300" x2="17740" y2="6200"/> <!-- lobby -> stair -->
+        <line x1="17740" y1="6800" x2="17740" y2="7500"/> <!-- lobby -> store -->
+        <line x1="18100" y1="7810" x2="19000" y2="7810"/> <!-- store -> wc lobby -->
+        <line x1="18550" y1="8850" x2="18550" y2="9600"/> <!-- male wc -->
+        <line x1="18550" y1="10400" x2="18550" y2="11150"/><!-- female wc -->
+      </g>
+      <g stroke="var(--z-wall)" stroke-width="45" fill="none" opacity=".55">
+        <path d="M7830,4900 A900,900 0 0 1 8730,5800"/>
+        <path d="M11150,3750 A600,600 0 0 0 11750,4350"/>
+        <path d="M9000,7900 A900,900 0 0 0 9900,8800" opacity=".3"/>
+        <path d="M17740,6800 A700,700 0 0 1 17040,7500"/>
+        <path d="M18100,7900 A900,900 0 0 1 19000,8800"/>
+        <path d="M18550,8850 A750,750 0 0 1 19300,9600"/>
+        <path d="M18550,11150 A750,750 0 0 0 19300,10400"/>
+      </g>
+
+      <!-- ===== NEW glass partitions (markup red) ===== -->
+      <g stroke="var(--mark)" stroke-width="130" stroke-linecap="square">
+        <line x1="12020" y1="3360" x2="15400" y2="3360"/>
+        <line x1="16300" y1="3360" x2="17650" y2="3360"/>
+      </g>
+      <g stroke="var(--mark)" stroke-width="45" stroke-dasharray="260 200" fill="none">
+        <line x1="18610" y1="9960" x2="20530" y2="9960"/>
+        <line x1="18490" y1="7900" x2="18490" y2="11990"/>
+      </g>
+
+      <!-- existing glass partition, reception / office -->
+      <g stroke="var(--z-glass)" stroke-width="120">
+        <line x1="7830" y1="400" x2="7830" y2="3500"/>
+      </g>
+
+      <!-- ============ FURNITURE ============ -->
+      <g stroke="var(--z-wall)" stroke-width="45" fill="none" opacity=".82">
+
+        <!-- 车间办公室: 2 clusters of 6 -->
+        <rect x="1580" y="280" width="1200" height="4500"/>
+        <line x1="1580" y1="1780" x2="2780" y2="1780"/><line x1="1580" y1="3280" x2="2780" y2="3280"/>
+        <line x1="2180" y1="280" x2="2180" y2="4780"/>
+        <rect x="4780" y="280" width="1200" height="4500"/>
+        <line x1="4780" y1="1780" x2="5980" y2="1780"/><line x1="4780" y1="3280" x2="5980" y2="3280"/>
+        <line x1="5380" y1="280" x2="5380" y2="4780"/>
+        <g>
+          <rect x="1010" y="530" width="480" height="480" rx="90"/><rect x="1010" y="2030" width="480" height="480" rx="90"/><rect x="1010" y="3530" width="480" height="480" rx="90"/>
+          <rect x="2870" y="530" width="480" height="480" rx="90"/><rect x="2870" y="2030" width="480" height="480" rx="90"/><rect x="2870" y="3530" width="480" height="480" rx="90"/>
+          <rect x="4210" y="530" width="480" height="480" rx="90"/><rect x="4210" y="2030" width="480" height="480" rx="90"/><rect x="4210" y="3530" width="480" height="480" rx="90"/>
+          <rect x="6070" y="530" width="480" height="480" rx="90"/><rect x="6070" y="2030" width="480" height="480" rx="90"/><rect x="6070" y="3530" width="480" height="480" rx="90"/>
+        </g>
+        <!-- 资料柜 east -->
+        <rect x="7140" y="300" width="580" height="2200"/>
+      </g>
+
+      <!-- NEW items in workshop office -->
+      <g stroke="var(--mark)" stroke-width="55" fill="none">
+        <rect x="380" y="6250" width="1600" height="800"/>
+        <circle cx="1180" cy="7330" r="250"/>
+        <rect x="2150" y="6250" width="600" height="800"/>
+        <circle cx="4100" cy="6800" r="560"/>
+        <circle cx="4100" cy="6020" r="240"/>
+        <circle cx="3300" cy="6800" r="240"/><circle cx="4900" cy="6800" r="240"/>
+        <line x1="2900" y1="7660" x2="5300" y2="7660" stroke-width="110"/>
+      </g>
+      <g stroke="var(--z-wall)" stroke-width="45" fill="none" opacity=".82">
+        <rect x="5500" y="7120" width="2180" height="580"/>
+      </g>
+
+      <!-- 接待室 table -->
+      <g stroke="var(--z-wall)" stroke-width="45" fill="none" opacity=".82">
+        <rect x="9500" y="360" width="1000" height="2000"/>
+        <rect x="8960" y="440" width="480" height="480" rx="90"/><rect x="8960" y="1120" width="480" height="480" rx="90"/><rect x="8960" y="1800" width="480" height="480" rx="90"/>
+        <rect x="10560" y="440" width="480" height="480" rx="90"/><rect x="10560" y="1120" width="480" height="480" rx="90"/><rect x="10560" y="1800" width="480" height="480" rx="90"/>
+      </g>
+      <g stroke="var(--mark)" stroke-width="110"><line x1="11760" y1="1200" x2="11760" y2="2500"/></g>
+
+      <!-- 电梯 -->
+      <g stroke="var(--z-wall)" stroke-width="55" fill="none" opacity=".9">
+        <rect x="9340" y="4400" width="2200" height="2200"/>
+        <line x1="9340" y1="4400" x2="11540" y2="6600"/><line x1="11540" y1="4400" x2="9340" y2="6600"/>
+        <rect x="7960" y="6700" width="580" height="1000"/>
+      </g>
+      <!-- NEW 更衣鞋柜 + 除尘垫 -->
+      <g stroke="var(--mark)" stroke-width="55" fill="none">
+        <rect x="8760" y="7080" width="2200" height="600"/>
+        <rect x="8950" y="7900" width="1000" height="120" opacity=".01"/>
+      </g>
+
+      <!-- 会议室 table 10-12 -->
+      <g stroke="var(--mark)" stroke-width="55" fill="none">
+        <rect x="13035" y="1090" width="3600" height="1400" rx="60"/>
+        <rect x="13235" y="440" width="480" height="480" rx="90"/><rect x="13935" y="440" width="480" height="480" rx="90"/>
+        <rect x="14635" y="440" width="480" height="480" rx="90"/><rect x="15335" y="440" width="480" height="480" rx="90"/>
+        <rect x="16035" y="440" width="480" height="480" rx="90"/>
+        <rect x="13235" y="2660" width="480" height="480" rx="90"/><rect x="13935" y="2660" width="480" height="480" rx="90"/>
+        <rect x="14635" y="2660" width="480" height="480" rx="90"/><rect x="15335" y="2660" width="480" height="480" rx="90"/>
+        <rect x="16035" y="2660" width="480" height="480" rx="90"/>
+        <rect x="12360" y="1550" width="480" height="480" rx="90"/>
+        <line x1="17570" y1="1200" x2="17570" y2="2400" stroke-width="110"/>
+      </g>
+
+      <!-- 前厅 furniture -->
+      <g stroke="var(--z-wall)" stroke-width="45" fill="none" opacity=".82">
+        <rect x="12300" y="4500" width="2000" height="850" rx="70"/>
+        <rect x="12800" y="5650" width="1000" height="600"/>
+      </g>
+      <g stroke="var(--mark)" stroke-width="55" fill="none">
+        <rect x="13800" y="6620" width="2400" height="700" rx="60"/>
+        <rect x="15300" y="3560" width="2200" height="620"/>
+      </g>
+      <!-- 企业形象墙 -->
+      <rect x="12060" y="7540" width="5580" height="180" fill="var(--pri)"/>
+
+      <!-- 楼梯 -->
+      <g stroke="var(--z-wall)" stroke-width="45" fill="none" opacity=".8">
+        <rect x="17930" y="300" width="1150" height="4900"/>
+        <rect x="19280" y="300" width="1150" height="4900"/>
+        <rect x="17930" y="5200" width="2500" height="1080"/>
+        <g stroke-width="35">
+          <line x1="17930" y1="700" x2="19080" y2="700"/><line x1="17930" y1="1100" x2="19080" y2="1100"/>
+          <line x1="17930" y1="1500" x2="19080" y2="1500"/><line x1="17930" y1="1900" x2="19080" y2="1900"/>
+          <line x1="17930" y1="2300" x2="19080" y2="2300"/><line x1="17930" y1="2700" x2="19080" y2="2700"/>
+          <line x1="17930" y1="3100" x2="19080" y2="3100"/><line x1="17930" y1="3500" x2="19080" y2="3500"/>
+          <line x1="17930" y1="3900" x2="19080" y2="3900"/><line x1="17930" y1="4300" x2="19080" y2="4300"/>
+          <line x1="17930" y1="4700" x2="19080" y2="4700"/>
+          <line x1="19280" y1="700" x2="20430" y2="700"/><line x1="19280" y1="1100" x2="20430" y2="1100"/>
+          <line x1="19280" y1="1500" x2="20430" y2="1500"/><line x1="19280" y1="1900" x2="20430" y2="1900"/>
+          <line x1="19280" y1="2300" x2="20430" y2="2300"/><line x1="19280" y1="2700" x2="20430" y2="2700"/>
+          <line x1="19280" y1="3100" x2="20430" y2="3100"/><line x1="19280" y1="3500" x2="20430" y2="3500"/>
+          <line x1="19280" y1="3900" x2="20430" y2="3900"/><line x1="19280" y1="4300" x2="20430" y2="4300"/>
+          <line x1="19280" y1="4700" x2="20430" y2="4700"/>
+        </g>
+      </g>
+      <g stroke="var(--pri)" stroke-width="55" fill="none" marker-end="url(#ar)">
+        <path d="M18500,4900 L18500,900"/>
+      </g>
+
+      <!-- 储藏 / 弱电 -->
+      <g stroke="var(--z-wall)" stroke-width="45" fill="none" opacity=".82">
+        <rect x="17960" y="7060" width="1500" height="580"/>
+      </g>
+      <g stroke="var(--mark)" stroke-width="55" fill="none">
+        <rect x="19750" y="6680" width="620" height="620"/>
+      </g>
+
+      <!-- 卫生间 fixtures -->
+      <g stroke="var(--z-wall)" stroke-width="45" fill="none" opacity=".82">
+        <!-- male stalls -->
+        <rect x="18700" y="8000" width="860" height="1200"/><rect x="19620" y="8000" width="860" height="1200"/>
+        <rect x="18960" y="8250" width="340" height="620" rx="120"/><rect x="19880" y="8250" width="340" height="620" rx="120"/>
+        <!-- urinals -->
+        <rect x="20180" y="9280" width="300" height="230" rx="80"/><rect x="20180" y="9600" width="300" height="230" rx="80"/>
+        <!-- female stalls -->
+        <rect x="18700" y="10650" width="860" height="1200"/><rect x="19620" y="10650" width="860" height="1200"/>
+        <rect x="18960" y="10900" width="340" height="620" rx="120"/>
+        <ellipse cx="20050" cy="11210" rx="200" ry="290"/>
+        <!-- basins -->
+        <rect x="17340" y="9350" width="580" height="1500"/>
+        <circle cx="17630" cy="9720" r="220"/><circle cx="17630" cy="10480" r="220"/>
+        <!-- cleaner -->
+        <rect x="17340" y="8000" width="900" height="700"/>
+      </g>
+
+      <!-- ===== labels ===== -->
+      <g paint-order="stroke fill" stroke="var(--sheet)" stroke-width="150" stroke-linejoin="round" opacity=".97">
+      <g fill="var(--ink)" font-size="330" font-weight="600" text-anchor="middle">
+        <text x="3960" y="5180">车间办公室</text>
+        <text x="9880" y="2900">接待室</text>
+        <text x="9880" y="4270">电梯厅 · 收发</text>
+        <text x="14835" y="1830">会议室</text>
+        <text x="14835" y="5500">形象前厅</text>
+        <text x="19180" y="6000">楼梯间</text>
+        <text x="19060" y="6960">储藏 · 弱电</text>
+        <text x="19570" y="9700">男卫</text>
+        <text x="19570" y="10450">女卫</text>
+      </g>
+      <g fill="var(--muted)" font-size="255" text-anchor="middle">
+        <text x="3960" y="5540">58.0 ㎡ · 12 工位</text>
+        <text x="9880" y="3250">13.6 ㎡ · 6 座</text>
+        <text x="14835" y="2190">17.6 ㎡ · 10–12 座</text>
+        <text x="14835" y="5860">24.3 ㎡</text>
+        <text x="17880" y="11500" font-size="195">洗手 · 保洁</text>
+      </g>
+      <g fill="var(--mark)" font-size="245" font-weight="600" text-anchor="middle">
+        <text x="12640" y="700">新增</text>
+        <text x="4100" y="6890">讨论区</text>
+        <text x="1180" y="6740">主管位</text>
+        <text x="9860" y="7440">更衣 · 门禁</text>
+        <text x="16400" y="3960">样机展示</text>
+        <text x="15000" y="7060">前台</text>
+      </g>
+      <g fill="var(--pri)" font-size="215" font-weight="600" text-anchor="middle">
+        <text x="14835" y="7490">企业形象墙 5580</text>
+      </g>
+      <g fill="var(--muted)" font-size="230" text-anchor="middle">
+        <text x="6590" y="7480">茶水 · 文印</text>
+        <text x="9450" y="8450">→ 通往车间</text>
+      </g>
+      </g>
+
+      <!-- ===== dimension lines ===== -->
+      <g stroke="var(--muted)" stroke-width="30" fill="none" opacity=".85">
+        <line x1="0" y1="-900" x2="20710" y2="-900"/>
+        <line x1="0" y1="-1050" x2="0" y2="-750"/><line x1="20710" y1="-1050" x2="20710" y2="-750"/>
+        <line x1="0" y1="-380" x2="20710" y2="-380"/>
+        <g>
+          <line x1="180" y1="-530" x2="180" y2="-230"/><line x1="7740" y1="-530" x2="7740" y2="-230"/>
+          <line x1="11840" y1="-530" x2="11840" y2="-230"/><line x1="17650" y1="-530" x2="17650" y2="-230"/>
+          <line x1="20530" y1="-530" x2="20530" y2="-230"/>
+        </g>
+        <line x1="21500" y1="0" x2="21500" y2="12170"/>
+        <line x1="21350" y1="0" x2="21650" y2="0"/><line x1="21350" y1="12170" x2="21650" y2="12170"/>
+        <line x1="21500" y1="7810" x2="21650" y2="7810"/>
+      </g>
+      <g fill="var(--muted)" font-size="270" text-anchor="middle">
+        <text x="10355" y="-1080">20500</text>
+        <text x="3960" y="-560">7560</text><text x="9790" y="-560">3920</text>
+        <text x="14745" y="-560">5630</text><text x="19090" y="-560">2700</text>
+        <text x="22050" y="4200" transform="rotate(90 22050 4200)">11960</text>
+        <text x="21150" y="3900" transform="rotate(90 21150 3900)">7720</text>
+      </g>
+
+      <!-- north arrow -->
+      <g transform="translate(-1200,700)">
+        <circle cx="0" cy="0" r="420" fill="none" stroke="var(--muted)" stroke-width="35"/>
+        <path d="M0,-330 L200,300 L0,150 L-200,300 Z" fill="var(--ink)"/>
+        <text x="0" y="-560" font-size="270" fill="var(--muted)" text-anchor="middle">N</text>
+      </g>
+
+      </g>
+    </svg>
+    </div>
+
+    <div class="legend">
+      <span class="lg"><span class="sw" style="background:var(--z-office)"></span>办公</span>
+      <span class="lg"><span class="sw" style="background:var(--z-recep)"></span>接待洽谈</span>
+      <span class="lg"><span class="sw" style="background:var(--z-meet)"></span>会议（新增）</span>
+      <span class="lg"><span class="sw" style="background:var(--z-lobby)"></span>形象前厅</span>
+      <span class="lg"><span class="sw" style="background:var(--z-core)"></span>交通核</span>
+      <span class="lg"><span class="sw" style="background:var(--z-serv)"></span>辅助服务</span>
+      <span class="lg"><span class="sw mk"></span>红色＝本次新增或改造</span>
+    </div>
+    <div class="plate-cap">
+      <span>图 02-A　一层平面布置图</span>
+      <span>单位 mm</span>
+      <span>2026.08</span>
+    </div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>六项改造要点</caption>
+      <thead><tr><th style="width:56px">序</th><th>改造内容</th><th>做法</th><th>解决的问题</th></tr></thead>
+      <tbody class="rowspec">
+        <tr><td class="num">①</td><td>前厅拆分</td><td>北侧 5630×3120 以细框钢化玻璃隔断围合会议室，南侧保留 24.3㎡ 形象前厅，形象墙前设 2400×700 前台，西侧布沙发等候区</td><td>面积浪费 · 接待能力不足</td></tr>
+        <tr><td class="num">②</td><td>会议室配置</td><td>3600×1400 会议桌 10–12 座，东墙 65″ 显示屏＋无线投屏，南侧玻璃下段 1000 实体、上段贴磨砂带</td><td>无法承接客户与招标会议</td></tr>
+        <tr><td class="num">③</td><td>卫生间男女分设</td><td>中部加轻质隔墙：北侧男卫 2 蹲位＋2 小便斗，南侧女卫 1 蹲位＋1 坐便（含扶手）；西侧 1200 宽共用洗手前室，台盆 1→2，另设保洁间</td><td>男女共用一门</td></tr>
+        <tr><td class="num">④</td><td>办公室南带激活</td><td>西端主管位 1600×800＋侧柜，中部 Ø1200 圆桌 4 座讨论区，南墙生产看板漆 2400×1200，东端保留茶水与文印</td><td>约 15㎡ 闲置</td></tr>
+        <tr><td class="num">⑤</td><td>车间过渡缓冲</td><td>电梯厅设 2200 长更衣鞋柜、1000×1000 除尘地垫、门禁考勤一体机；车间侧门洞加 1200 高防撞板</td><td>油污粉尘直入办公区</td></tr>
+        <tr><td class="num">⑥</td><td>储藏室兼弱电间</td><td>置 600×600 网络机柜（交换机、监控主机、门禁控制器），加装排风；其余做耗材与保洁储藏</td><td>一层无弱电集中点位</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 03 ============ -->
+<section class="sheet">
+  <div class="sheet-head">
+    <span class="sheet-no">03</span>
+    <h2 class="sheet-title">风格定位与装饰做法</h2>
+    <span class="sheet-note">4000K 中性光 · UGR&lt;19</span>
+  </div>
+
+  <p class="lead">定位「<strong>理性 · 秩序 · 制造感</strong>」。机械制造企业的形象说服力来自精度与整洁，而不是软装堆砌——因此以深灰、暖白与企业色三段控制，材料选耐污、耐磨、易维护的品类，把预算集中在前厅形象墙、玻璃隔断与照明这三处客户看得见的地方。</p>
+
+  <div class="tablewrap">
+    <table>
+      <caption>分区装饰做法表</caption>
+      <thead><tr><th>空间</th><th>地面</th><th>墙面</th><th>顶面</th><th>照明</th></tr></thead>
+      <tbody class="rowspec">
+        <tr><td>形象前厅<br><span class="dim">24.3 ㎡</span></td><td>600×1200 通体砖，深灰哑光</td><td>形象墙：木纹转印铝板＋亚克力发光字；其余净味乳胶漆暖白</td><td>石膏板跌级，局部黑色铝格栅</td><td>形象墙洗墙灯＋筒灯，300 lx</td></tr>
+        <tr><td>会议室<br><span class="dim">17.6 ㎡ · 新增</span></td><td>同前厅通体砖</td><td>细框钢化玻璃隔断（下 1000 实体）；内侧墙面白板漆</td><td>矿棉板 600×600</td><td>防眩双管面板灯，500 lx</td></tr>
+        <tr><td>接待室<br><span class="dim">13.6 ㎡</span></td><td>方块地毯，深灰</td><td>乳胶漆＋背景墙木饰面；临办公室玻璃贴可调磨砂膜</td><td>矿棉板 600×600</td><td>面板灯 400 lx，窗侧遮光卷帘</td></tr>
+        <tr><td>车间办公室<br><span class="dim">58.0 ㎡</span></td><td>方块地毯，耐污深灰（可单块更换）</td><td>乳胶漆；南墙局部看板漆</td><td>矿棉板，走线段露顶刷黑</td><td>长条吊灯对位工位，500 lx</td></tr>
+        <tr><td>电梯厅 · 走道<br><span class="dim">15.2 ㎡</span></td><td>通体砖</td><td>乳胶漆＋车间侧 1200 高铝合金防撞板</td><td>矿棉板</td><td>筒灯 200 lx＋应急照明</td></tr>
+        <tr><td>楼梯间<br><span class="dim">16.7 ㎡</span></td><td>防滑地砖，踏步嵌金刚砂止滑条</td><td>乳胶漆，不锈钢圆管扶手</td><td>刷白，不吊顶</td><td>感应吸顶灯＋疏散指示</td></tr>
+        <tr><td>储藏 · 弱电<br><span class="dim">4.1 ㎡</span></td><td>环氧自流平</td><td>乳胶漆</td><td>不吊顶</td><td>吸顶灯，机柜位加排风</td></tr>
+        <tr><td>卫生间 · 洗手<br><span class="dim">17.0 ㎡</span></td><td>防水层＋R10 防滑砖，1% 找坡至地漏</td><td>墙砖到顶，隔断用抗倍特板</td><td>铝扣板集成吊顶</td><td>防潮筒灯＋镜前灯，管道井排风</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout" style="background:var(--pri-soft);border-color:var(--pri)">
+    <h4 style="color:var(--pri)">形象墙：机械企业最值得投的一面墙</h4>
+    <p>5580 长的整面墙建议做「木纹铝板底 ＋ 发光 LOGO ＋ 一台剖切样件或核心零部件展台」。对机械行业客户而言，一个能看能摸的真实零件，说服力高于任何装饰造型，而且样机由自家车间提供，几乎不占装修预算。</p>
+  </div>
+</section>
+
+<!-- ============ 04 ============ -->
+<section class="sheet">
+  <div class="sheet-head">
+    <span class="sheet-no">04</span>
+    <h2 class="sheet-title">造价分项</h2>
+    <span class="sheet-note">包工包料 · 含税 · 无锡市场价</span>
+  </div>
+
+  <div class="stats">
+    <div class="st"><b>206,630<small>元</small></b><span>硬装合计</span></div>
+    <div class="st"><b>1,201<small>元/㎡</small></b><span>实际指标（目标 1200）</span></div>
+    <div class="st"><b>172<small>㎡</small></b><span>计价面积</span></div>
+    <div class="st hi"><b>+0.1<small>%</small></b><span>对目标偏差</span></div>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+      <caption>一层硬装工程量清单</caption>
+      <thead><tr><th style="width:46px">序</th><th>项目</th><th class="num">数量</th><th class="num">单价</th><th class="num">金额 / 元</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>拆除、墙体开洞及垃圾清运</td><td class="num">1 项</td><td class="num">—</td><td class="num">8,000</td></tr>
+        <tr><td class="num">2</td><td>轻钢龙骨石膏板隔墙（双面双层＋岩棉）</td><td class="num">58 ㎡</td><td class="num">180</td><td class="num">10,440</td></tr>
+        <tr><td class="num">3</td><td>细框钢化玻璃隔断（会议室、接待室）</td><td class="num">32 ㎡</td><td class="num">480</td><td class="num">15,360</td></tr>
+        <tr><td class="num">4</td><td>强弱电改造（桥架、网络、AP、监控预埋、配电箱）</td><td class="num">172 ㎡</td><td class="num">200</td><td class="num">34,400</td></tr>
+        <tr><td class="num">5</td><td>给排水改造（卫生间分设、增设台盆）</td><td class="num">1 项</td><td class="num">—</td><td class="num">6,000</td></tr>
+        <tr><td class="num">6</td><td>地面｜600×1200 通体砖（前厅、会议室、电梯厅、走道）</td><td class="num">70 ㎡</td><td class="num">175</td><td class="num">12,250</td></tr>
+        <tr><td class="num">7</td><td>地面｜方块地毯（车间办公室、接待室）</td><td class="num">58 ㎡</td><td class="num">110</td><td class="num">6,380</td></tr>
+        <tr><td class="num">8</td><td>地面｜卫生间防水＋R10 防滑砖</td><td class="num">17 ㎡</td><td class="num">260</td><td class="num">4,420</td></tr>
+        <tr><td class="num">9</td><td>墙面｜基层修补＋净味乳胶漆</td><td class="num">300 ㎡</td><td class="num">45</td><td class="num">13,500</td></tr>
+        <tr><td class="num">10</td><td>墙面｜卫生间墙砖到顶</td><td class="num">58 ㎡</td><td class="num">160</td><td class="num">9,280</td></tr>
+        <tr><td class="num">11</td><td>企业形象墙（木纹铝板＋发光字＋洗墙灯）</td><td class="num">5.6 m</td><td class="num">—</td><td class="num">13,000</td></tr>
+        <tr><td class="num">12</td><td>吊顶｜矿棉板为主，卫生间铝扣板，前厅局部石膏板</td><td class="num">150 ㎡</td><td class="num">110</td><td class="num">16,500</td></tr>
+        <tr><td class="num">13</td><td>门｜实木复合门</td><td class="num">5 樘</td><td class="num">1,500</td><td class="num">7,500</td></tr>
+        <tr><td class="num">14</td><td>门｜钢化玻璃门含地弹簧</td><td class="num">2 樘</td><td class="num">2,800</td><td class="num">5,600</td></tr>
+        <tr><td class="num">15</td><td>灯具及安装（面板灯、筒灯、洗墙、应急）</td><td class="num">1 项</td><td class="num">—</td><td class="num">12,000</td></tr>
+        <tr><td class="num">16</td><td>卫生间抗倍特板隔断</td><td class="num">5 间</td><td class="num">1,200</td><td class="num">6,000</td></tr>
+        <tr><td class="num">17</td><td>洁具五金（蹲便 4、坐便 1、小便斗 2、台盆 2、镜、烘手）</td><td class="num">1 项</td><td class="num">—</td><td class="num">8,000</td></tr>
+        <tr><td class="num">18</td><td>消防调整（喷淋烟感移位、疏散指示、防火封堵）</td><td class="num">1 项</td><td class="num">—</td><td class="num">10,000</td></tr>
+        <tr><td class="num">19</td><td>现场管理费、辅材损耗、税金</td><td class="num">1 项</td><td class="num">—</td><td class="num">8,000</td></tr>
+        <tr class="tot"><td></td><td>合计</td><td class="num">172 ㎡</td><td class="num">1,201 元/㎡</td><td class="num">206,630</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <h4>1200 元/㎡ 覆盖不到的部分，需要单列</h4>
+    <p>这个指标在无锡属于「基础硬装做扎实、不做复杂造型」的水平，够用，但以下四项按行业惯例不含在内。请确认贵司的 1200 元/㎡ 是否也是这个口径——如果要求全包，硬装可用金额将降至约 800 元/㎡，形象墙、玻璃隔断与地砖等级都需要下调。</p>
+    <ul>
+      <li><strong>办公家具</strong>　12 工位、会议桌椅、前台、沙发、文件柜，约 8–10 万元</li>
+      <li><strong>空调</strong>　原图未见空调布置。若一层需新增多联机，约 8–10 万元；若沿用既有系统则仅计风口改造</li>
+      <li><strong>弱电设备</strong>　监控主机、交换机、门禁、AP，约 1.5 万元</li>
+      <li><strong>消防设计报审与验收</strong>　若本次隔断改动需报审，约 1–2 万元</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 05 ============ -->
+<section class="sheet">
+  <div class="sheet-head">
+    <span class="sheet-no">05</span>
+    <h2 class="sheet-title">机电与消防要点</h2>
+    <span class="sheet-note">施工图阶段需专业深化</span>
+  </div>
+
+  <div class="mep">
+    <section>
+      <h4>强电</h4>
+      <ul>
+        <li>每工位 1 组五孔＋1 组网口，走地插或桌面线盒，避免明线横穿地毯</li>
+        <li>照明、插座、空调分回路，办公区插座回路带漏电保护</li>
+        <li>形象墙 LOGO 灯与洗墙灯预留独立回路，前台可单独控制</li>
+        <li>会议室预留投屏、电动窗帘与桌面弹起插座电源</li>
+      </ul>
+    </section>
+    <section>
+      <h4>弱电</h4>
+      <ul>
+        <li>千兆到桌面，每工位 1 口；无线 AP 三只：车间办公室、前厅、会议室</li>
+        <li>监控 4 路：前厅、电梯厅、通往车间的门、卫生间走道口</li>
+        <li>门禁考勤设于电梯厅通往车间的门侧，与消防联动可断电</li>
+        <li>所有弱电汇集至储藏室 600×600 机柜</li>
+      </ul>
+    </section>
+    <section>
+      <h4>暖通</h4>
+      <ul>
+        <li>原图未标注空调形式，需现场确认既有系统与外机位</li>
+        <li>会议室无外窗，必须单独设新风或排风，按 30 m³/(h·人) 计</li>
+        <li>卫生间排风接入原管道井，换气次数不低于 10 次/h</li>
+        <li>吊顶内风管与喷淋管线需在施工图阶段做综合排布，确认梁下净高</li>
+      </ul>
+    </section>
+    <section>
+      <h4>消防</h4>
+      <ul>
+        <li>新增会议室隔断后，喷淋与烟感需按新分隔重新布点，不得被隔墙遮挡</li>
+        <li>疏散有两个方向：东侧楼梯间与南侧通往车间的门，前厅至楼梯通道净宽保持 ≥1400 且不设门槛</li>
+        <li>隔断与吊顶材料燃烧性能：吊顶 A 级，隔墙及饰面 ≥B1</li>
+        <li>玻璃隔断为钢化玻璃并贴防撞警示条；穿墙管线做防火封堵</li>
+      </ul>
+    </section>
+    <section>
+      <h4>给排水</h4>
+      <ul>
+        <li>卫生间分设后复核排水立管位置，优先同层排水，避免影响下方空间</li>
+        <li>台盆由 1 增至 2，需接改给水支管并加检修阀</li>
+        <li>茶水柜位置需确认给排水条件，无条件则改用桶装水与集水盆</li>
+        <li>卫生间做闭水试验 24 h，验收合格后再铺砖</li>
+      </ul>
+    </section>
+    <section>
+      <h4>施工顺序建议</h4>
+      <ul>
+        <li>卫生间与给排水先行，闭水试验周期最长，压在最前不占工期</li>
+        <li>隔墙与玻璃隔断分两次：先立轻钢龙骨隔墙，玻璃待现场复尺后下单</li>
+        <li>形象墙发光字排在最后，等 VI 标准色确认，避免返工</li>
+        <li>一层若需边施工边办公，按「东区（前厅、会议、卫生间）→ 西区（车间办公室）」分两段推进</li>
+      </ul>
+    </section>
+  </div>
+</section>
+
+<!-- ============ 06 ============ -->
+<section class="sheet">
+  <div class="sheet-head">
+    <span class="sheet-no">06</span>
+    <h2 class="sheet-title">待甲方确认</h2>
+    <span class="sheet-note">确认后可进入施工图</span>
+  </div>
+
+  <p class="lead">以下七项会影响方案定稿。前三项是硬约束，回复后我可以直接调整平面与造价；后四项影响细节选型，可在施工图阶段补充。</p>
+
+  <ul class="checks">
+    <li><span class="n">01</span><span class="q"><strong>对外主入口的实际位置</strong>一层平面中未见通往室外的主入口门。客户从哪里进入，直接决定前台朝向、等候区位置与形象墙的第一视觉面。</span></li>
+    <li><span class="n">02</span><span class="q"><strong>1200 元/㎡ 的口径</strong>是否含办公家具与空调？本方案按「仅硬装、不含家具与空调」编制。若为全包，需要重新排预算并下调材料等级。</span></li>
+    <li><span class="n">03</span><span class="q"><strong>层高与梁下净高</strong>原图未标注。本方案按毛高 3.6m、梁下 3.2m 估算，吊顶完成面 2.7–2.8m。若梁下不足 2.9m，会议室与前厅的吊顶方案需改为局部造型或露顶。</span></li>
+    <li><span class="n">04</span><span class="q"><strong>既有空调形式与外机位</strong>沿用还是新增，金额相差 8–10 万元。</span></li>
+    <li><span class="n">05</span><span class="q"><strong>企业 VI 标准色与 LOGO 矢量文件</strong>形象墙的发光字、玻璃磨砂带图案与全层点缀色都取自这里。</span></li>
+    <li><span class="n">06</span><span class="q"><strong>一层实际办公人数与车间人员数量</strong>决定 12 工位是否够用，以及电梯厅更衣柜的格数。</span></li>
+    <li><span class="n">07</span><span class="q"><strong>接待室与会议室的使用侧重</strong>若以技术交流为主，会议桌建议加大到 4200×1500 并增设图纸展台；若以商务洽谈为主，则维持现方案。</span></li>
+  </ul>
+
+  <div class="callout" style="background:var(--pri-soft);border-color:var(--pri)">
+    <h4 style="color:var(--pri)">下一步</h4>
+    <p>二至四层的平面图已一并读取（2F 主体为 3980/3800/4320/5180 分隔，3F 分隔最细、房间最多，4F 有 9380 大空间）。一层方案确认后，可继续做二层，并把四层统一到同一套材料与造价体系里，避免逐层报价口径不一致。</p>
+  </div>
+</section>
+
+<footer>
+  <span>无锡强通机械办公楼 · 一层室内装修方案</span>
+  <span>方案阶段 · 尺寸以现场复核为准</span>
+  <span>2026.08</span>
+</footer>
+
+</div>
