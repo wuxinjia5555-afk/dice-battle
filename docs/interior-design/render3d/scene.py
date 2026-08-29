@@ -5,10 +5,10 @@ Khronos CC-BY potted plant. Geometry follows the client's 1F plan."""
 import bpy, math, sys, time, os
 SP = "/tmp/claude-0/-home-user-dice-battle/ba654f70-bcb3-5947-9192-6e241e895a6e/scratchpad/"
 sys.path.insert(0, SP)
-import mats, props
+import mats, props, detail
 
 # ------------------------------------------------------------------ helpers
-def box(name, x0, x1, y0, y1, z0, z1, material, bevel=0.004):
+def box(name, x0, x1, y0, y1, z0, z1, material, bevel=0.007):
     bpy.ops.mesh.primitive_cube_add(size=1)
     o = bpy.context.object; o.name = name
     o.location = ((x0+x1)/2, (y0+y1)/2, (z0+z1)/2)
@@ -66,7 +66,7 @@ def sky(strength=1.0, sun_elev=38.0, sun_rot=200.0, sun_size=3.5, dust=1.2):
     for attr, val in (("sun_elevation", math.radians(sun_elev)),
                       ("sun_rotation", math.radians(sun_rot)),
                       ("sun_size", math.radians(sun_size)),
-                      ("sun_intensity", 0.35),
+                      ("sun_intensity", 0.0),
                       ("dust_density", dust),
                       ("air_density", 1.0),
                       ("altitude", 30)):
@@ -101,6 +101,14 @@ def setup(w, h, samples, out, thr=0.006):
     sc.cycles.transmission_bounces = 10
     sc.cycles.caustics_reflective = False
     sc.cycles.caustics_refractive = False
+    # Archviz convention: glazing is transparent to shadow rays, so the sun
+    # throws a crisp patch instead of being swallowed as a refractive caustic.
+    for o in bpy.data.objects:
+        if o.type != 'MESH': continue
+        for slot in o.material_slots:
+            if slot.material and slot.material.name.startswith("glass"):
+                o.visible_shadow = False
+                break
     sc.render.resolution_x = w; sc.render.resolution_y = h
     sc.render.filepath = out
     sc.render.image_settings.file_format = 'PNG'
@@ -109,6 +117,12 @@ def setup(w, h, samples, out, thr=0.006):
     sc.view_settings.exposure = -1.15
 
 def M():
+    P = _M()
+    for k in ("wall", "wall2", "floor", "anthp"):
+        detail.add_grime(P[k], strength=0.26, distance=0.55)
+    return P
+
+def _M():
     return dict(
         wall   = mats.paint("wall_9010", "#F1F0EA", 0.78),
         wall2  = mats.paint("wall_9010b", "#EAE9E2", 0.80),
@@ -127,6 +141,14 @@ def M():
         fabric = mats.fabric("fabric", "#7B8286"),
         plastic= mats.plastic("plastic"),
         screen = mats.plastic("screen", "#141719", 0.24),
+        screenon = mats.emitter("screen_on", "#2E4C66", 0.45),
+        rubber = mats.plastic("rubber", "#23282B", 0.78),
+        timber = mats.birch("timber"),
+        wrap   = mats.plastic("wrap", "#C4CBC8", 0.30),
+        paper  = mats.paint("paper", "#F5F4EF", 0.62),
+        ink    = mats.plastic("ink", "#1D2226", 0.50),
+        cup    = mats.plastic("cup", "#E7E6E0", 0.28),
+        coffee = mats.plastic("coffee", "#3A2317", 0.16),
         divider= mats.fabric("divider", "#9AA1A5"),
         yardm  = mats.paint("yard_apron", "#A9AFB2", 0.90),
         lamp   = mats.emitter("lamp", "#FFF3DE", 22.0),
@@ -134,6 +156,11 @@ def M():
         logo   = mats.paint("logo", "#F4F4F0", 0.40),
         sub    = mats.paint("sub", "#8E9599", 0.55),
     )
+
+def set_emit(material, value):
+    for n in material.node_tree.nodes:
+        if n.type == 'EMISSION':
+            n.inputs[1].default_value = value
 
 def text3d(body, x, y, z, size, extrude, material, spacing=1.0):
     bpy.ops.object.text_add(location=(x, y, z))
@@ -147,7 +174,8 @@ def text3d(body, x, y, z, size, extrude, material, spacing=1.0):
 
 # ============================================================== HALL
 def hall():
-    newscene(); P = M(); sky(0.45, 34, 210)
+    newscene(); P = M(); sky(0.55, 34, 210)
+    detail.sun(elev_deg=33.0, azim_deg=188.0, energy=22.0, color=(1.0, 0.93, 0.80))
     W, D, H, T = 5.63, 7.72, 3.60, 0.18
     box("floor", -T, W+T, -T, D+T, -0.15, 0.0, P["floor"], bevel=0)
     box("ceil",  -T, W+T, -T, D+T, H, H+0.15, P["black"], bevel=0)
@@ -204,26 +232,41 @@ def hall():
     cyl("part_body", 4.82, 2.80, 0.92, 1.28, 0.17, P["dsteel"], verts=40)
     cyl("part_bore", 4.82, 2.80, 1.27, 1.33, 0.085, P["plastic"], verts=28)
     box("part_flange", 4.62, 5.02, 2.60, 3.00, 0.92, 0.99, P["steel"], bevel=0.010)
-    box("bench", 3.55, 4.95, 4.62, 5.06, 0.0, 0.40, P["anth"], bevel=0.006)
-    box("bench_top", 3.50, 5.00, 4.57, 5.11, 0.40, 0.45, P["top"], bevel=0.012)
+    box("bench", 3.62, 5.02, 2.52, 2.96, 0.0, 0.40, P["anth"], bevel=0.006)
+    box("bench_top", 3.57, 5.07, 2.47, 3.01, 0.40, 0.45, P["top"], bevel=0.012)
 
     pt = props.import_plant(SP + "assets/plant.glb")
     if pt:
-        pt.location = (0.55, 3.05, 0.0); pt.rotation_euler = (0, 0, math.radians(40))
-        props.instance(pt, 4.95, 5.75, 0.0, math.radians(-25))
+        pt.location = (4.98, 5.62, 0.0); pt.rotation_euler = (0, 0, math.radians(40))
+        props.instance(pt, 5.08, 1.95, 0.0, math.radians(-25))
 
-    area("day", (dx0+dx1)/2, D + 1.3, 1.60, 3.30, 2.85, 2600,
+    area("day", (dx0+dx1)/2, D + 1.3, 1.60, 3.30, 2.85, 90,
          rot=(math.radians(90), 0, math.radians(180)), color=(0.90, 0.95, 1.0))
-    area("bounce", W/2, D*0.52, H-0.30, 4.8, 5.4, 700,
+    area("bounce", W/2, D*0.52, H-0.30, 4.8, 5.4, 330,
          rot=(math.radians(180), 0, 0), color=(1.0, 0.97, 0.93))
-    area("wallfill", W/2, 1.50, 2.60, 4.6, 1.1, 340,
+    area("wallfill", W/2, 1.50, 2.60, 4.6, 1.1, 260,
          rot=(math.radians(152), 0, 0), color=(1.0, 0.96, 0.90))
-    camera((2.74, 6.80, 1.52), (math.radians(90), 0, math.radians(180)),
-           lens=20.0, shift_y=0.010, dof_dist=6.4, fstop=7.0)
+    # clutter: this hall is also the goods route, so it should look used
+    detail.doormat((dx0+dx1)/2, D - 0.62, 2.10, 1.05, P["rubber"])
+    carton = mats.paint("carton", "#B08D63", 0.86)
+    for (bx, by, bw, bd, bh, brz) in ((0.92, 1.72, 0.52, 0.42, 0.40, 6),
+                                      (1.48, 1.62, 0.44, 0.38, 0.34, -9),
+                                      (0.96, 1.70, 0.46, 0.36, 0.28, 3)):
+        z0 = 0.40 if bh == 0.28 else 0.0
+        box("carton%.2f_%.2f" % (bx, bh), bx-bw/2, bx+bw/2, by-bd/2, by+bd/2,
+            z0, z0+bh, carton, bevel=0.010)
+    detail.papers(2.55, 0.66, 1.05, P["paper"], n=5, rz=math.radians(8))
+    detail.mug(3.42, 0.60, 1.05, P["cup"], P["coffee"])
+    detail.books(3.86, 0.68, 1.05, [P["ink"], P["anthp"], P["birch"]], rz=math.radians(-11))
+    detail.bin_(4.62, 1.32, P["anthp"], h=0.32, r=0.135)
+    camera((2.42, 6.78, 1.52), (math.radians(90), 0, math.radians(184.5)),
+           lens=20.0, shift_y=0.010, dof_dist=6.2, fstop=6.0)
 
 # ============================================================== OFFICE
 def office():
-    newscene(); P = M(); sky(0.85, 30, 150)
+    newscene(); P = M(); sky(1.15, 30, 150)
+    detail.sun(elev_deg=36.0, azim_deg=201.0, energy=24.0, color=(1.0, 0.93, 0.80))
+    set_emit(P["lamp"], 6.5); set_emit(P["screenon"], 0.9)
     W, D, H, T = 7.56, 7.54, 2.80, 0.18
     box("floor", -T, W+T, -T, D+T, -0.15, 0.0, P["floor"], bevel=0)
     box("ceil",  -T, W+T, -T, D+T, H, H+0.15, P["tile"], bevel=0)
@@ -245,7 +288,7 @@ def office():
                     box("nmu%d_%d" % (i, k), mx-0.03, mx+0.03, D+0.02, D+0.15, sill, head, P["dsteel"])
                 box("nmh%d" % i, a, b, D+0.02, D+0.15, 1.71, 1.77, P["dsteel"])
                 box("nsill%d" % i, a-0.04, b+0.04, D-0.03, D+0.06, sill-0.03, sill, P["top"])
-                area("sunN%d" % i, (a+b)/2, D+1.1, (sill+head)/2, (b-a)*0.92, head-sill, 700,
+                area("sunN%d" % i, (a+b)/2, D+1.1, (sill+head)/2, (b-a)*0.92, head-sill, 55,
                      rot=(math.radians(90), 0, math.radians(180)), color=(0.90, 0.95, 1.0))
             else:
                 box("ww%d" % i, -T, 0, prev, a, sill, head, P["wall2"], bevel=0)
@@ -253,7 +296,7 @@ def office():
                 box("wfb%d" % i, -0.15, -0.02, a, b, sill, sill+0.06, P["dsteel"])
                 box("wft%d" % i, -0.15, -0.02, a, b, head-0.06, head, P["dsteel"])
                 box("wsill%d" % i, -0.06, 0.03, a-0.04, b+0.04, sill-0.03, sill, P["top"])
-                area("sunW%d" % i, -1.1, (a+b)/2, (sill+head)/2, (b-a)*0.92, head-sill, 400,
+                area("sunW%d" % i, -1.1, (a+b)/2, (sill+head)/2, (b-a)*0.92, head-sill, 35,
                      rot=(math.radians(90), 0, math.radians(-90)), color=(0.92, 0.96, 1.0))
             prev = b
         return prev
@@ -305,18 +348,39 @@ def office():
             for sgn in (-1, 1):
                 mx = mid + sgn*0.30
                 box("mon%d%d%d" % (ci,k,sgn), mx-0.19, mx+0.19, gy-0.028, gy+0.008, 0.80, 1.08, P["screen"], bevel=0.004)
+                box("scn%d%d%d" % (ci,k,sgn), mx-0.172, mx+0.172, gy-0.032, gy-0.026, 0.822, 1.062, P["screenon"], bevel=0)
                 cyl("mst%d%d%d" % (ci,k,sgn), mx, gy+0.06, 0.75, 0.81, 0.045, P["plastic"], verts=12)
                 box("mbs%d%d%d" % (ci,k,sgn), mx-0.11, mx+0.11, gy+0.01, gy+0.14, 0.75, 0.765, P["plastic"])
+                kx = mid + sgn*0.44
+                detail.keyboard(kx, gy, 0.75, P["ink"], P["plastic"], rz=math.radians(90))
+                detail.mouse(kx, gy + sgn*0.29, 0.75, P["ink"], rz=math.radians(90))
+                if (ci + k + sgn) % 2 == 0:
+                    detail.mug(mid + sgn*0.50, gy - sgn*0.30, 0.75, P["cup"], P["coffee"])
+                if (ci * 3 + k) % 3 == 0:
+                    detail.papers(mid + sgn*0.50, gy + sgn*0.33, 0.75, P["paper"],
+                                  n=3, rz=math.radians(90 + 7*sgn))
+                if (ci + k) % 3 == 1:
+                    detail.laptop(mid + sgn*0.46, gy, 0.75, P["plastic"], P["screenon"],
+                                  rz=math.radians(90 if sgn < 0 else -90))
                 cxp = dx0 - 0.46 if sgn < 0 else dx1 + 0.46
                 props.instance(chair, cxp, gy, 0.0,
                                math.radians(90 + sgn*(-90) + (12 if k % 2 else -9)))
-    area("fill", W/2, D*0.5, H-0.25, 6.0, 5.6, 300,
+    area("fill", W/2, D*0.5, H-0.25, 6.0, 5.6, 55,
          rot=(math.radians(180), 0, 0), color=(1.0, 0.98, 0.95))
-    camera((3.78, 0.36, 1.66), (math.radians(90), 0, 0), lens=17.0, shift_y=0.005)
+    detail.bin_(3.35, 1.55, P["anthp"], h=0.33, r=0.14)
+    detail.bin_(6.95, 3.30, P["anthp"], h=0.33, r=0.14)
+    detail.papers(6.90, 5.40, 0.90, P["paper"], n=6, rz=math.radians(-6))
+    detail.books(6.95, 6.30, 0.90, [P["ink"], P["birch"], P["anthp"]], rz=math.radians(9))
+    pt = props.import_plant(SP + "assets/plant.glb")
+    if pt: pt.location = (0.62, 6.55, 0.0); pt.rotation_euler = (0, 0, math.radians(25))
+    camera((3.28, 0.34, 1.64), (math.radians(90), 0, math.radians(-5.0)),
+           lens=17.0, shift_y=0.005, dof_dist=5.6, fstop=8.0)
 
 # ============================================================== RECEPTION
 def reception():
-    newscene(); P = M(); sky(0.50, 32, 165)
+    newscene(); P = M(); sky(0.95, 32, 165)
+    detail.sun(elev_deg=33.0, azim_deg=196.0, energy=19.0, color=(1.0, 0.93, 0.80))
+    set_emit(P["lamp"], 6.0); set_emit(P["screenon"], 0.9)
     W, D, H, T = 3.92, 3.48, 2.80, 0.18
     box("floor", -T, W+T, -T, D+T, -0.15, 0.0, P["floor"], bevel=0)
     box("ceil",  -T, W+T, -T, D+T, H, H+0.15, P["tile"], bevel=0)
@@ -338,7 +402,7 @@ def reception():
     box("dado_n", 0, W, D-0.008, D, 0, 0.90, P["anthp"], bevel=0)
     box("dline_n", 0, W, D-0.012, D, 0.90, 0.928, P["steel"])
     box("skirt_n", 0, W, D-0.010, D, 0, 0.09, P["steel"])
-    area("sun", W/2, D+1.15, 1.72, 3.30, 1.45, 290,
+    area("sun", W/2, D+1.15, 1.72, 3.30, 1.45, 32,
          rot=(math.radians(90), 0, math.radians(180)), color=(0.90, 0.95, 1.0))
 
     box("p_glass", -0.010, 0.010, 0.10, D-0.10, 1.00, 2.66, P["glass"], bevel=0)
@@ -349,7 +413,7 @@ def reception():
     for i, my in enumerate((0.10, 1.20, 2.30, D-0.10)):
         box("pm%d" % i, -0.032, 0.032, my-0.026, my+0.026, 0.0, 2.74, P["black"])
     box("w_above", -T, 0, 0, D, 2.74, H, P["wall2"], bevel=0)
-    area("borrow", -1.4, D/2, 1.70, 3.0, 1.9, 105,
+    area("borrow", -1.4, D/2, 1.70, 3.0, 1.9, 40,
          rot=(math.radians(90), 0, math.radians(-90)), color=(0.96, 0.98, 1.0))
 
     box("e_wall", W, W+T, 0, D, 0, H, P["wall2"], bevel=0)
@@ -377,16 +441,28 @@ def reception():
             props.instance(chair, W/2 + sgn*0.97, gy, 0.0,
                            math.radians(90 if sgn < 0 else -90) + math.radians(10 if k % 2 else -7))
     pt = props.import_plant(SP + "assets/plant.glb")
-    if pt: pt.location = (0.42, 0.42, 0.0); pt.rotation_euler = (0, 0, math.radians(-30))
-    area("fill", W/2, D*0.45, H-0.25, 3.2, 3.0, 42,
+    if pt: pt.location = (0.46, 0.46, 0.0); pt.rotation_euler = (0, 0, math.radians(-30))
+    for k, gy in enumerate((1.22, 1.87, 2.52)):
+        for sgn in (-1, 1):
+            if (k + sgn) % 2 == 0:
+                detail.papers(W/2 + sgn*0.33, gy, 0.74, P["paper"], n=2,
+                              rz=math.radians(90 + 6*sgn))
+    detail.mug(W/2 - 0.30, 1.60, 0.74, P["cup"], P["coffee"])
+    detail.mug(W/2 + 0.31, 2.35, 0.74, P["cup"], P["coffee"])
+    detail.laptop(W/2 - 0.02, 2.72, 0.74, P["plastic"], P["screenon"], rz=math.radians(180))
+    detail.books(W/2 + 0.26, 1.18, 0.74, [P["ink"], P["birch"]], rz=math.radians(-8), n=2)
+    area("fill", W/2, D*0.45, H-0.25, 3.2, 3.0, 16,
          rot=(math.radians(180), 0, 0), color=(1.0, 0.98, 0.95))
-    camera((W/2, -0.95, 1.58), (math.radians(90), 0, 0), lens=21.0, shift_y=-0.030)
+    camera((W/2 - 0.26, -0.95, 1.58), (math.radians(90), 0, math.radians(-4.0)),
+           lens=21.0, shift_y=-0.030, dof_dist=3.4, fstop=6.0)
 
 SCENES = {"hall": hall, "office": office, "reception": reception}
 if __name__ == "__main__":
     which, wpx, samples = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
     t = time.time()
     SCENES[which]()
-    setup(wpx, int(wpx*0.625), samples, SP + "v2_%s.png" % which)
+    raw = SP + "raw_%s.png" % which
+    setup(wpx, int(wpx*0.625), samples, raw)
     bpy.ops.render.render(write_still=True)
+    detail.post_process(raw, SP + "v3_%s.png" % which)
     print("DONE %s %.1f min" % (which, (time.time()-t)/60.0))
