@@ -1,0 +1,352 @@
+<title>强通机械一层效果图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@600;700;900&family=Oswald:wght@300;400;500&display=swap">
+<style>
+:root{
+  --ground:#EFEDE8; --sheet:#FBFAF7; --sheet-2:#F3F1EC;
+  --ink:#16191C; --ink-2:#3A4046; --muted:#6E7276;
+  --hair:#C9C6BE; --hair-soft:#DEDBD4;
+  --pri:#0E6E7A; --pri-soft:#D6E5E6;
+  --mark:#B8860B; --mark-soft:#EFE4C8;
+  --anth:#383E42;
+  --shadow:0 1px 2px rgba(22,25,28,.06),0 10px 34px -14px rgba(22,25,28,.22);
+}
+@media (prefers-color-scheme: dark){
+:root:not([data-theme="light"]){
+  --ground:#101315; --sheet:#181C1F; --sheet-2:#1F2427;
+  --ink:#E9E7E2; --ink-2:#C2C6C8; --muted:#8B9195;
+  --hair:#343A3E; --hair-soft:#282D31;
+  --pri:#5FBFC9; --pri-soft:#1B3A3E;
+  --mark:#E0B44C; --mark-soft:#38301A;
+  --anth:#AEB4B7;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 34px -16px rgba(0,0,0,.85);
+}}
+:root[data-theme="dark"]{
+  --ground:#101315; --sheet:#181C1F; --sheet-2:#1F2427;
+  --ink:#E9E7E2; --ink-2:#C2C6C8; --muted:#8B9195;
+  --hair:#343A3E; --hair-soft:#282D31;
+  --pri:#5FBFC9; --pri-soft:#1B3A3E;
+  --mark:#E0B44C; --mark-soft:#38301A;
+  --anth:#AEB4B7;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 12px 34px -16px rgba(0,0,0,.85);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 96px}
+
+.titleblock{border-bottom:2px solid var(--ink);padding:44px 0 0;margin-bottom:40px}
+.eyebrow{font-family:"Oswald",sans-serif;font-size:12px;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--mark);font-weight:500}
+h1{font-family:"Noto Serif SC",Georgia,serif;font-weight:900;
+  font-size:clamp(30px,5.2vw,50px);line-height:1.14;letter-spacing:-.01em;
+  margin:14px 0 6px;text-wrap:balance}
+.tb-sub{color:var(--muted);font-size:15px;margin:0 0 26px;max-width:64ch}
+.tb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));border-top:1px solid var(--hair)}
+.tb-cell{padding:12px 16px 14px 0;border-right:1px solid var(--hair-soft)}
+.tb-cell:last-child{border-right:0}
+.tb-k{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--muted);display:block;margin-bottom:3px}
+.tb-v{font-size:14px;font-weight:500;font-variant-numeric:tabular-nums}
+
+.sheet{margin:0 0 58px}
+.sheet-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--ink);
+  padding-bottom:8px;margin-bottom:22px}
+.sheet-no{font-family:"Oswald",sans-serif;font-size:14px;font-weight:500;color:var(--mark);letter-spacing:.08em}
+.sheet-title{font-family:"Noto Serif SC",Georgia,serif;font-weight:700;font-size:22px;margin:0}
+.sheet-note{margin-left:auto;font-family:"Oswald",sans-serif;font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.lead{max-width:66ch;color:var(--ink-2);margin:0 0 24px}
+
+.note{background:var(--pri-soft);border:1px solid var(--pri);padding:14px 18px;border-radius:2px;margin:0 0 28px}
+.note h4{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--pri)}
+.note p{margin:0 0 6px;font-size:13.5px;color:var(--ink-2)}
+.note p:last-child{margin:0}
+
+/* principles */
+.prin{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.prin section{background:var(--sheet);border:1px solid var(--hair-soft);padding:18px 19px;border-radius:2px}
+.prin .de{font-family:"Oswald",sans-serif;font-size:11px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--mark);display:block;margin-bottom:7px}
+.prin h4{margin:0 0 8px;font-size:16px;font-weight:700;font-family:"Noto Serif SC",serif}
+.prin p{margin:0;font-size:13.5px;color:var(--ink-2);line-height:1.7}
+
+/* material board */
+.swatches{display:grid;gap:1px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  background:var(--hair-soft);border:1px solid var(--hair-soft);margin:0 0 20px}
+.sw{background:var(--sheet);padding:0 0 13px}
+.sw i{display:block;height:82px}
+.sw .ral{font-family:"Oswald",sans-serif;font-size:13px;letter-spacing:.09em;
+  display:block;padding:11px 14px 0;font-weight:500}
+.sw .de2{display:block;padding:1px 14px 0;font-size:11.5px;color:var(--muted);font-family:"Oswald",sans-serif;letter-spacing:.05em}
+.sw .use{display:block;padding:5px 14px 0;font-size:12.5px;color:var(--ink-2)}
+.sw .hex{display:block;padding:3px 14px 0;font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--muted)}
+
+/* render plate */
+.plate{background:var(--sheet);border:1px solid var(--hair);box-shadow:var(--shadow);
+  padding:16px;border-radius:2px;margin:0 0 16px}
+.plate .frame{border:1px solid var(--hair-soft);line-height:0;overflow:hidden}
+.plate svg{display:block;width:100%;height:auto}
+.pcap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;
+  border-top:1px solid var(--hair-soft);margin-top:14px;padding-top:11px}
+.pcap b{font-size:14px;font-weight:700}
+.pcap span{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+.keys{display:grid;gap:5px 22px;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));
+  margin:16px 0 0;padding:0;list-style:none}
+.keys li{display:flex;gap:9px;font-size:13px;color:var(--ink-2);line-height:1.6}
+.keys .k{font-family:"Oswald",sans-serif;font-size:11.5px;color:var(--mark);
+  font-weight:500;flex:none;padding-top:2px;min-width:20px}
+
+.viewgrid{display:grid;gap:26px}
+
+/* detail cards */
+.dets{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.det{background:var(--sheet);border:1px solid var(--hair-soft);border-radius:2px;overflow:hidden}
+.det .fig{background:#E7E6E1;line-height:0;border-bottom:1px solid var(--hair-soft)}
+.det .fig svg{display:block;width:100%;height:auto}
+.det .txt{padding:13px 15px 15px}
+.det h4{margin:0 0 5px;font-size:14px;font-weight:700}
+.det p{margin:0;font-size:12.8px;color:var(--ink-2);line-height:1.65}
+.det .spec{margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted)}
+
+.tablewrap{overflow-x:auto;background:var(--sheet);border:1px solid var(--hair-soft);border-radius:2px}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:13.5px}
+caption{text-align:left;padding:12px 16px 0;font-size:12px;color:var(--muted);
+  font-family:"IBM Plex Mono",monospace;letter-spacing:.05em}
+th,td{padding:9px 14px;text-align:left;border-bottom:1px solid var(--hair-soft);vertical-align:top}
+thead th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);font-weight:500;border-bottom:1px solid var(--hair);white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+.num{text-align:right;font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{color:var(--pri)}
+.pos{color:var(--mark)}
+.tot td{border-top:2px solid var(--ink);border-bottom:0;font-weight:700;background:var(--sheet-2)}
+
+footer{border-top:1px solid var(--hair);margin-top:56px;padding-top:18px;
+  font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--muted);
+  display:flex;flex-wrap:wrap;gap:6px 24px}
+@media (max-width:640px){.tb-cell{border-right:0;border-bottom:1px solid var(--hair-soft)}.plate{padding:9px}}
+</style>
+
+<div class="wrap">
+
+<header class="titleblock">
+  <div class="eyebrow">Innenausbau · Ebene 1 · Werkbüro</div>
+  <h1>强通机械一层<br>德式工厂风格效果图</h1>
+  <p class="tb-sub">平面布局按甲方现有方案不变。本册只定风格、材料、颜色与细节做法：RAL 色卡、耐磨地坪、黑钢玻璃、地面标线、DIN 标识——把「德式工厂的简约」落到可采购、可交底的程度。</p>
+  <div class="tb-grid">
+    <div class="tb-cell"><span class="tb-k">图别</span><span class="tb-v">效果图 / 材料定案</span></div>
+    <div class="tb-cell"><span class="tb-k">楼层</span><span class="tb-v">1F</span></div>
+    <div class="tb-cell"><span class="tb-k">风格</span><span class="tb-v">德式工业 · 简约</span></div>
+    <div class="tb-cell"><span class="tb-k">主色</span><span class="tb-v">RAL 9010 / 7016</span></div>
+    <div class="tb-cell"><span class="tb-k">造价</span><span class="tb-v">1200 元/㎡ 不变</span></div>
+    <div class="tb-cell"><span class="tb-k">日期</span><span class="tb-v">2026.08</span></div>
+  </div>
+</header>
+
+<div class="note">
+  <h4>两处更正，已并入本册</h4>
+  <p><strong>一、大厅那面墙是入库门。</strong>上一版我把它当成实墙、在北侧切了一间会议室，取消。45㎡ 恢复为完整大厅，并按「入库通道 + 形象接待」双重身份重做地面与墙面——这也解释了上一版我提的「找不到主入口」。</p>
+  <p><strong>二、布局不再调整。</strong>工位数、房间分隔、卫生间位置全部沿用现有平面。</p>
+  <p style="margin-top:8px;color:var(--muted)">效果图为矢量透视示意，不是照片级 3D 渲染。用途是定风格、定材料、定颜色，可直接交施工方交底，或交给渲染师出照片级图。</p>
+</div>
+
+<section class="sheet">
+  <div class="sheet-head"><span class="sheet-no">01</span><h2 class="sheet-title">风格定位</h2>
+    <span class="sheet-note">Ordnung statt Dekoration</span></div>
+  <p class="lead">德式工厂的高级感来自<strong>秩序</strong>，不来自材料价格。这一点对 1200 元/㎡ 是好消息：这个预算做「轻奢风」会处处露怯，做德式工业反而正好——它要求的恰恰是少品种、大面积、分缝准、颜色统一。</p>
+  <div class="prin">
+    <section><span class="de">Farbdisziplin</span><h4>三色定全场</h4>
+      <p>RAL 9010 白、RAL 7035 灰、RAL 7016 深灰，三种颜色覆盖 90% 的面。木色只在接待室出现一次，黄色只用于地面标线。颜色少，施工误差就少，观感立刻整齐。</p></section>
+    <section><span class="de">Sichtbare Technik</span><h4>管线不藏，排整齐</h4>
+      <p>大厅露顶刷 RAL 9005，桥架、喷淋、风管明装但对齐成行。这比做石膏板造型顶更便宜，也更像一家机械厂该有的样子。办公室仍吊矿棉板，保证安静。</p></section>
+    <section><span class="de">Bodenmarkierung</span><h4>地面标线当装饰</h4>
+      <p>RAL 1023 交通黄，宽 100，划出入库通道和办公主通道。德国工厂最有辨识度的一笔，材料费不到两千块，却能让整个一层「一眼是工厂」。</p></section>
+    <section><span class="de">Sockel</span><h4>墙裙不是装饰，是维护</h4>
+      <p>公共区 1200、办公区 900 高 RAL 7016 墙裙，交界处一条不锈钢分色线。车间进出的鞋印、推车碰擦都落在深色段，白墙常年干净。</p></section>
+    <section><span class="de">Beschriftung</span><h4>标识用编号说话</h4>
+      <p>门牌统一 220 × 66 白底铝板，Oswald / DIN 风格字体，房间编号在上、名称在下。全层十二块牌子两千出头，是整套风格里最便宜的一环。</p></section>
+    <section><span class="de">Ein Akzent</span><h4>只留一处暖</h4>
+      <p>桦木胶合板只用在接待室——客户坐下来谈事的地方。其余全部冷色。一个暖点比处处木饰面更贵气，也更省钱。</p></section>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><span class="sheet-no">02</span><h2 class="sheet-title">材料与色卡</h2>
+    <span class="sheet-note">RAL Classic</span></div>
+  <p class="lead">全场只用这七种材色。报价、下单、验收都按 RAL 编号执行，不接受「差不多的灰」。</p>
+  <div class="swatches"><div class="sw"><i style="background:#F1F0EA"></i><span class="ral">RAL 9010</span><span class="de2">Reinweiß</span><span class="use">墙面主色、顶面、台面</span><span class="hex">#F1F0EA</span></div><div class="sw"><i style="background:#D2D2CE"></i><span class="ral">RAL 7035</span><span class="de2">Lichtgrau</span><span class="use">地坪、走道</span><span class="hex">#D2D2CE</span></div><div class="sw"><i style="background:#383E42"></i><span class="ral">RAL 7016</span><span class="de2">Anthrazitgrau</span><span class="use">墙裙、形象墙、家具支架</span><span class="hex">#383E42</span></div><div class="sw"><i style="background:#1B1E20"></i><span class="ral">RAL 9005</span><span class="de2">Tiefschwarz</span><span class="use">大厅顶面、隔断框、五金</span><span class="hex">#1B1E20</span></div><div class="sw"><i style="background:#E8B900"></i><span class="ral">RAL 1023</span><span class="de2">Verkehrsgelb</span><span class="use">地面标线（仅功能性）</span><span class="hex">#E8B900</span></div><div class="sw"><i style="background:#C9A87C"></i><span class="ral">Birke</span><span class="de2">Birkensperrholz</span><span class="use">接待室木饰面（唯一暖色）</span><span class="hex">#C9A87C</span></div><div class="sw"><i style="background:#9AA0A3"></i><span class="ral">Edelstahl</span><span class="de2">Gebürstet</span><span class="use">踢脚、分色线、扶手</span><span class="hex">#9AA0A3</span></div></div>
+  <div class="tablewrap">
+    <table>
+      <caption>主材规格</caption>
+      <thead><tr><th>部位</th><th>做法</th><th>规格 / 型号</th></tr></thead>
+      <tbody>
+        <tr><td>大厅地面</td><td>金刚砂耐磨地坪</td><td>RAL 7035，耐磨层 5kg/㎡，切缝 1500×1500，可过手推车与液压车</td></tr>
+        <tr><td>办公室地面</td><td>方块地毯</td><td>500×500，RAL 7016 同色系，尼龙，单块可换</td></tr>
+        <tr><td>卫生间地面</td><td>防滑砖</td><td>600×600 哑光，防滑等级 R10，深灰</td></tr>
+        <tr><td>墙面</td><td>净味乳胶漆</td><td>上段 RAL 9010，下段墙裙 RAL 7016，分界处 20mm 不锈钢分色线</td></tr>
+        <tr><td>大厅顶面</td><td>露顶刷涂</td><td>RAL 9005 哑光，桥架/风管同色，喷淋头保留原色</td></tr>
+        <tr><td>办公顶面</td><td>矿棉板</td><td>600×600 明缝，白色，配 T 型龙骨</td></tr>
+        <tr><td>隔断</td><td>细框钢化玻璃</td><td>黑色钢框 40mm，玻璃 10mm 钢化，下段 1000 实体，防撞警示条</td></tr>
+        <tr><td>形象墙</td><td>氟碳喷涂铝板</td><td>RAL 7016 哑光，分格 1200×3200，明缝 10，亚克力发光字 H340</td></tr>
+        <tr><td>接待室墙面</td><td>桦木胶合板</td><td>15mm，清漆哑光，横向 600 分缝</td></tr>
+        <tr><td>灯具</td><td>悬吊线性 LED</td><td>铝型材 L1200/L1600，4000K，Ra&gt;80，UGR&lt;19</td></tr>
+        <tr><td>五金</td><td>黑色 / 不锈钢</td><td>门把 L 形长柄 300mm，踢脚不锈钢发纹 120 高</td></tr>
+        <tr><td>标识</td><td>铝板门牌</td><td>220×66，白底，左侧 RAL 7016 色条，Oswald / DIN 字体</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><span class="sheet-no">03</span><h2 class="sheet-title">效果图</h2>
+    <span class="sheet-note">3 Ansichten</span></div>
+  <div class="viewgrid">
+<div class="plate"><div class="frame"><svg viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="vigA" cx="50%" cy="46%" r="72%"><stop offset="56%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".24"/></radialGradient></defs><rect width="1600" height="1000" fill="#D2D2CE"/><polygon points="-2283.1,-1760.5 3883.1,-1760.5 1226.0,127.4 374.0,127.4" fill="#1B1E20"/><polygon points="-2283.1,2182.4 3883.1,2182.4 1226.0,672.1 374.0,672.1" fill="#D2D2CE"/><polygon points="-2283.1,2182.4 -2283.1,-1760.5 374.0,127.4 374.0,672.1" fill="#E6E5DE"/><polygon points="3883.1,2182.4 3883.1,-1760.5 1226.0,127.4 1226.0,672.1" fill="#DBDAD3"/><polygon points="374.0,672.1 1226.0,672.1 1226.0,127.4 374.0,127.4" fill="#383E42"/><polygon points="-2157.1,2182.4 -2047.6,2182.4 406.6,672.1 391.4,672.1" fill="#E8B900"/><polygon points="11.4,2182.4 121.0,2182.4 706.2,672.1 691.1,672.1" fill="#E8B900"/><line x1="-818.6" y1="1350.0" x2="2418.6" y2="1350.0" stroke="#00000012" stroke-width="1.20" /><line x1="-279.1" y1="1043.3" x2="1879.1" y2="1043.3" stroke="#00000012" stroke-width="1.20" /><line x1="-9.3" y1="890.0" x2="1609.3" y2="890.0" stroke="#00000012" stroke-width="1.20" /><line x1="152.5" y1="798.0" x2="1447.5" y2="798.0" stroke="#00000012" stroke-width="1.20" /><line x1="260.5" y1="736.7" x2="1339.5" y2="736.7" stroke="#00000012" stroke-width="1.20" /><line x1="337.5" y1="692.9" x2="1262.5" y2="692.9" stroke="#00000012" stroke-width="1.20" /><line x1="-1007.1" y1="2182.4" x2="550.3" y2="672.1" stroke="#00000010" stroke-width="1.20" /><line x1="1183.3" y1="2182.4" x2="853.0" y2="672.1" stroke="#00000010" stroke-width="1.20" /><line x1="3045.2" y1="2182.4" x2="1110.2" y2="672.1" stroke="#00000010" stroke-width="1.20" /><polygon points="1511.5,834.4 1511.5,248.0 1279.6,307.3 1279.6,702.6" fill="#20262A"/><line x1="1511.5" y1="248.0" x2="1279.6" y2="307.3" stroke="#1B1E20" stroke-width="4.00" /><line x1="1511.5" y1="834.4" x2="1511.5" y2="248.0" stroke="#1B1E20" stroke-width="3.00" /><line x1="1279.6" y1="702.6" x2="1279.6" y2="307.3" stroke="#1B1E20" stroke-width="3.00" /><polygon points="-2283.1,2182.4 -2283.1,868.1 374.0,490.5 374.0,672.1" fill="#2E3438"/><line x1="-2283.1" y1="829.8" x2="374.0" y2="485.2" stroke="#9AA0A3" stroke-width="2.40" /><polygon points="-607.5,430.0 -607.5,160.0 -74.9,262.2 -74.9,430.0" fill="#F0EFE9"/><polygon points="-607.5,430.0 -607.5,400.0 -74.9,411.4 -74.9,430.0" fill="#383E42"/><polygon points="47.2,430.0 47.2,285.6 232.1,321.1 232.1,430.0" fill="#F0EFE9"/><polygon points="47.2,430.0 47.2,414.0 232.1,417.9 232.1,430.0" fill="#383E42"/><polygon points="-2283.1,-1727.6 3883.1,-1727.6 3145.8,-1211.7 -1545.8,-1211.7" fill="#31373B"/><polygon points="-565.6,-993.1 -493.8,-993.1 516.4,118.1 500.7,118.1" fill="#3A4045"/><line x1="-86.5" y1="-250.4" x2="-86.5" y2="-528.3" stroke="#5A6165" stroke-width="1.60" /><line x1="467.6" y1="174.8" x2="467.6" y2="70.6" stroke="#5A6165" stroke-width="1.60" /><polygon points="-368.2,-429.5 -271.3,-429.5 515.3,201.6 489.6,201.6" fill="#4A5054"/><polygon points="-356.1,-393.2 -283.4,-393.2 512.1,211.3 492.8,211.3" fill="#FFF6DF"/><polygon points="764.1,-993.1 835.9,-993.1 807.9,118.1 792.1,118.1" fill="#3A4045"/><line x1="800.0" y1="-250.4" x2="800.0" y2="-528.3" stroke="#5A6165" stroke-width="1.60" /><line x1="800.0" y1="174.8" x2="800.0" y2="70.6" stroke="#5A6165" stroke-width="1.60" /><polygon points="751.6,-429.5 848.4,-429.5 812.9,201.6 787.1,201.6" fill="#4A5054"/><polygon points="763.7,-393.2 836.3,-393.2 809.7,211.3 790.3,211.3" fill="#FFF6DF"/><polygon points="2093.8,-993.1 2165.6,-993.1 1099.3,118.1 1083.6,118.1" fill="#3A4045"/><line x1="1686.5" y1="-250.4" x2="1686.5" y2="-528.3" stroke="#5A6165" stroke-width="1.60" /><line x1="1132.4" y1="174.8" x2="1132.4" y2="70.6" stroke="#5A6165" stroke-width="1.60" /><polygon points="1871.3,-429.5 1968.2,-429.5 1110.4,201.6 1084.7,201.6" fill="#4A5054"/><polygon points="1883.4,-393.2 1956.1,-393.2 1107.2,211.3 1087.9,211.3" fill="#FFF6DF"/><polygon points="374.0,672.1 1226.0,672.1 1226.0,654.0 374.0,654.0" fill="#9AA0A3"/><polygon points="373.9,293.8 1226.1,293.8 1226.1,172.7 373.9,172.7" fill="#FFFFFF" opacity=".08"/><text x="594.1" y="405.8" font-family="Oswald,'Arial Narrow',sans-serif" font-weight="500" font-size="51.5" letter-spacing="7.7" fill="#F2F2EE">QIANGTONG</text><text x="594.1" y="466.3" font-family="Oswald,'Arial Narrow',sans-serif" font-size="15" letter-spacing="2.4" fill="#8E9599">MASCHINENBAU · 强通机械</text><polygon points="571.9,534.5 1028.1,534.5 1004.4,523.7 595.6,523.7" fill="#F0EFE9" stroke="#00000022" stroke-width="1.00"/><polygon points="571.9,734.1 1028.1,734.1 1028.1,534.5 571.9,534.5" fill="#383E42" stroke="#00000022" stroke-width="1.00"/><polygon points="558.5,535.4 1041.5,535.4 1013.1,523.0 586.9,523.0" fill="#F0EFE9" stroke="#00000022" stroke-width="1.00"/><line x1="571.9" y1="715.1" x2="1028.1" y2="715.1" stroke="#00000030" stroke-width="1.60" /><polygon points="204.4,715.7 533.7,715.7 572.1,674.5 290.3,674.5" fill="#DCDBD4" stroke="#00000022" stroke-width="1.00"/><polygon points="533.7,817.4 533.7,715.7 572.1,674.5 572.1,761.5" fill="#2E3438" stroke="#00000022" stroke-width="1.00"/><polygon points="204.4,817.4 533.7,817.4 533.7,715.7 204.4,715.7" fill="#2E3438" stroke="#00000022" stroke-width="1.00"/><line x1="204.4" y1="793.2" x2="533.7" y2="793.2" stroke="#00000030" stroke-width="1.60" /><polygon points="1227.9,617.2 1452.6,617.2 1345.9,586.6 1158.0,586.6" fill="#F0EFE9" stroke="#00000022" stroke-width="1.00"/><polygon points="1227.9,857.9 1227.9,617.2 1158.0,586.6 1158.0,788.0" fill="#2E3438" stroke="#00000022" stroke-width="1.00"/><polygon points="1227.9,857.9 1452.6,857.9 1452.6,617.2 1227.9,617.2" fill="#383E42" stroke="#00000022" stroke-width="1.00"/><polygon points="1254.9,496.4 1377.6,496.4 1326.1,490.5 1214.4,490.5" fill="#9AA0A3" stroke="#00000022" stroke-width="1.00"/><polygon points="1254.9,608.9 1254.9,496.4 1214.4,490.5 1214.4,593.0" fill="#8C9295" stroke="#00000022" stroke-width="1.00"/><polygon points="1254.9,608.9 1377.6,608.9 1377.6,496.4 1254.9,496.4" fill="#B6BBBD" stroke="#00000022" stroke-width="1.00"/><polygon points="1267.0,495.3 1347.4,495.3 1315.8,491.5 1240.1,491.5" fill="#787E81"/><polygon points="1307.2,754.4 1436.9,754.4 1372.4,721.5 1255.8,721.5" fill="#42513E" stroke="#00000022" stroke-width="1.00"/><polygon points="1307.2,901.8 1307.2,754.4 1255.8,721.5 1255.8,854.0" fill="#2E3438" stroke="#00000022" stroke-width="1.00"/><polygon points="1307.2,901.8 1436.9,901.8 1436.9,754.4 1307.2,754.4" fill="#2E3438" stroke="#00000022" stroke-width="1.00"/><rect width="1600" height="1000" fill="url(#vigA)"/></svg></div><div class="pcap"><b>A · 大厅 45㎡</b><span>视点：入库门内侧，向南看企业形象墙</span></div><ul class="keys"><li><span class="k">01</span><span>顶面 露顶刷 RAL 9005，桥架、喷淋、风管明装不遮蔽</span></li><li><span class="k">02</span><span>悬吊铝型材线性灯 3 道，4000K，沿进深方向</span></li><li><span class="k">03</span><span>形象墙 整面氟碳铝板 RAL 7016 哑光 + 白色发光字 + 顶部洗墙</span></li><li><span class="k">04</span><span>不锈钢发纹踢脚 120 高，通长</span></li><li><span class="k">05</span><span>地面 金刚砂耐磨地坪 RAL 7035，切缝 1500 × 1500</span></li><li><span class="k">06</span><span>入库通道 RAL 1023 黄色标线，宽 100，净宽 2000</span></li><li><span class="k">07</span><span>前台 2400 × 700 × H1050，白色台面 + RAL 7016 台身</span></li><li><span class="k">08</span><span>样件展台 800 × 800 × H900，陈列自产剖切零件</span></li><li><span class="k">09</span><span>东墙 1200 高 RAL 7016 墙裙 + 不锈钢分色线</span></li><li><span class="k">10</span><span>通往电梯厅的黑钢门洞，无门套、齐墙收口</span></li></ul></div><div class="plate"><div class="frame"><svg viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="vigB" cx="50%" cy="46%" r="72%"><stop offset="56%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".24"/></radialGradient></defs><rect width="1600" height="1000" fill="#D2D2CE"/><polygon points="-3099.4,-678.5 4699.4,-678.5 1290.6,277.4 309.4,277.4" fill="#F4F3EF"/><polygon points="-3099.4,2209.9 4699.4,2209.9 1290.6,640.9 309.4,640.9" fill="#D2D2CE"/><polygon points="-3099.4,2209.9 -3099.4,-678.5 309.4,277.4 309.4,640.9" fill="#E6E5DE"/><polygon points="4699.4,2209.9 4699.4,-678.5 1290.6,277.4 1290.6,640.9" fill="#DBDAD3"/><polygon points="309.4,640.9 1290.6,640.9 1290.6,277.4 309.4,277.4" fill="#F0EFE9"/><polygon points="-3099.4,2209.9 -3099.4,1281.5 309.4,524.0 309.4,640.9" fill="#2E3438"/><polygon points="4699.4,2209.9 4699.4,1281.5 1290.6,524.0 1290.6,640.9" fill="#383E42"/><line x1="-3099.4" y1="1255.7" x2="309.4" y2="520.8" stroke="#9AA0A3" stroke-width="2.00" /><line x1="4699.4" y1="1255.7" x2="1290.6" y2="520.8" stroke="#9AA0A3" stroke-width="2.00" /><polygon points="309.3,640.9 1290.7,640.9 1290.7,524.0 309.3,524.0" fill="#383E42"/><polygon points="358.6,517.6 728.6,517.6 728.6,326.7 358.6,326.7" fill="#2C3134"/><polygon points="366.3,509.8 720.8,509.8 720.8,334.5 366.3,334.5" fill="#C3D2D6"/><line x1="481.8" y1="509.8" x2="481.8" y2="334.5" stroke="#2C3134" stroke-width="2.60" /><line x1="605.2" y1="509.8" x2="605.2" y2="334.5" stroke="#2C3134" stroke-width="2.60" /><line x1="358.4" y1="415.0" x2="728.6" y2="415.0" stroke="#2C3134" stroke-width="2.20" /><polygon points="858.4,517.6 1234.9,517.6 1234.9,326.7 858.4,326.7" fill="#2C3134"/><polygon points="866.2,509.8 1227.2,509.8 1227.2,334.5 866.2,334.5" fill="#C3D2D6"/><line x1="984.0" y1="509.8" x2="984.0" y2="334.5" stroke="#2C3134" stroke-width="2.60" /><line x1="1109.5" y1="509.8" x2="1109.5" y2="334.5" stroke="#2C3134" stroke-width="2.60" /><line x1="858.4" y1="415.0" x2="1235.1" y2="415.0" stroke="#2C3134" stroke-width="2.20" /><line x1="-1052.2" y1="1267.6" x2="2652.2" y2="1267.6" stroke="#00000012" stroke-width="1.20" /><line x1="-434.8" y1="983.4" x2="2034.8" y2="983.4" stroke="#00000012" stroke-width="1.20" /><line x1="-126.1" y1="841.3" x2="1726.1" y2="841.3" stroke="#00000012" stroke-width="1.20" /><line x1="59.1" y1="756.0" x2="1540.9" y2="756.0" stroke="#00000012" stroke-width="1.20" /><line x1="182.6" y1="699.2" x2="1417.4" y2="699.2" stroke="#00000012" stroke-width="1.20" /><line x1="270.8" y1="658.6" x2="1329.2" y2="658.6" stroke="#00000012" stroke-width="1.20" /><polygon points="263.6,2209.9 346.1,2209.9 742.9,640.9 732.5,640.9" fill="#E8B900"/><polygon points="1253.9,2209.9 1336.4,2209.9 867.5,640.9 857.1,640.9" fill="#E8B900"/><line x1="-2187.4" y1="-418.8" x2="3787.4" y2="-418.8" stroke="#00000010" stroke-width="1.10" /><line x1="-1191.6" y1="-140.9" x2="2791.6" y2="-140.9" stroke="#00000010" stroke-width="1.10" /><line x1="-693.7" y1="-1.9" x2="2293.7" y2="-1.9" stroke="#00000010" stroke-width="1.10" /><line x1="-395.0" y1="81.5" x2="1995.0" y2="81.5" stroke="#00000010" stroke-width="1.10" /><line x1="-195.8" y1="137.1" x2="1795.8" y2="137.1" stroke="#00000010" stroke-width="1.10" /><line x1="-53.5" y1="176.8" x2="1653.5" y2="176.8" stroke="#00000010" stroke-width="1.10" /><line x1="53.1" y1="206.6" x2="1546.9" y2="206.6" stroke="#00000010" stroke-width="1.10" /><line x1="136.1" y1="229.7" x2="1463.9" y2="229.7" stroke="#00000010" stroke-width="1.10" /><line x1="202.5" y1="248.2" x2="1397.5" y2="248.2" stroke="#00000010" stroke-width="1.10" /><line x1="256.8" y1="263.4" x2="1343.2" y2="263.4" stroke="#00000010" stroke-width="1.10" /><line x1="302.1" y1="276.0" x2="1297.9" y2="276.0" stroke="#00000010" stroke-width="1.10" /><line x1="-2294.7" y1="-673.3" x2="410.6" y2="278.1" stroke="#00000010" stroke-width="1.10" /><line x1="-1056.8" y1="-673.3" x2="566.4" y2="278.1" stroke="#00000010" stroke-width="1.10" /><line x1="181.1" y1="-673.3" x2="722.1" y2="278.1" stroke="#00000010" stroke-width="1.10" /><line x1="1418.9" y1="-673.3" x2="877.9" y2="278.1" stroke="#00000010" stroke-width="1.10" /><line x1="2656.8" y1="-673.3" x2="1033.6" y2="278.1" stroke="#00000010" stroke-width="1.10" /><line x1="3894.7" y1="-673.3" x2="1189.4" y2="278.1" stroke="#00000010" stroke-width="1.10" /><line x1="-302.5" y1="104.7" x2="-302.5" y2="-17.8" stroke="#9AA0A3" stroke-width="1.40" /><line x1="386.6" y1="298.6" x2="386.6" y2="252.7" stroke="#9AA0A3" stroke-width="1.40" /><polygon points="-899.7,-50.5 -807.8,-50.5 437.7,310.1 417.0,310.1" fill="#B9BDBF"/><polygon points="-890.5,-13.8 -817.0,-13.8 435.6,318.4 419.0,318.4" fill="#FFF6DF"/><line x1="207.9" y1="104.7" x2="207.9" y2="-17.8" stroke="#9AA0A3" stroke-width="1.40" /><line x1="578.0" y1="298.6" x2="578.0" y2="252.7" stroke="#9AA0A3" stroke-width="1.40" /><polygon points="-134.1,-50.5 -42.2,-50.5 610.2,310.1 589.5,310.1" fill="#B9BDBF"/><polygon points="-124.9,-13.8 -51.4,-13.8 608.1,318.4 591.6,318.4" fill="#FFF6DF"/><line x1="1392.1" y1="104.7" x2="1392.1" y2="-17.8" stroke="#9AA0A3" stroke-width="1.40" /><line x1="1022.0" y1="298.6" x2="1022.0" y2="252.7" stroke="#9AA0A3" stroke-width="1.40" /><polygon points="1642.2,-50.5 1734.1,-50.5 1010.5,310.1 989.8,310.1" fill="#B9BDBF"/><polygon points="1651.4,-13.8 1724.9,-13.8 1008.4,318.4 991.9,318.4" fill="#FFF6DF"/><line x1="1902.5" y1="104.7" x2="1902.5" y2="-17.8" stroke="#9AA0A3" stroke-width="1.40" /><line x1="1213.4" y1="298.6" x2="1213.4" y2="252.7" stroke="#9AA0A3" stroke-width="1.40" /><polygon points="2407.8,-50.5 2499.7,-50.5 1183.0,310.1 1162.3,310.1" fill="#B9BDBF"/><polygon points="2417.0,-13.8 2490.5,-13.8 1181.0,318.4 1164.4,318.4" fill="#FFF6DF"/><polygon points="-572.0,629.1 -572.0,219.0 101.1,315.2 101.1,524.1" fill="#F8F7F3"/><polygon points="-572.0,219.0 -572.0,197.2 101.1,304.1 101.1,315.2" fill="#383E42"/><line x1="-350.4" y1="579.3" x2="-350.4" y2="265.9" stroke="#C7CACC" stroke-width="1.40" /><line x1="-190.5" y1="556.5" x2="-190.5" y2="286.6" stroke="#C7CACC" stroke-width="1.40" /><line x1="-69.6" y1="539.2" x2="-69.6" y2="302.3" stroke="#C7CACC" stroke-width="1.40" /><line x1="25.0" y1="525.7" x2="25.0" y2="314.5" stroke="#C7CACC" stroke-width="1.40" /><line x1="-572.0" y1="327.9" x2="101.1" y2="370.6" stroke="#C7CACC" stroke-width="1.40" /><polygon points="2410.6,496.0 2410.6,368.1 1957.6,381.3 1957.6,473.2" fill="#F0EFE9"/><polygon points="121.3,725.4 139.6,725.4 151.6,719.8 133.7,719.8" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="139.6,944.6 139.6,725.4 151.6,719.8 151.6,934.9" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="121.3,944.6 139.6,944.6 139.6,725.4 121.3,725.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="437.8,725.4 456.1,725.4 462.4,719.8 444.5,719.8" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="456.1,944.6 456.1,725.4 462.4,719.8 462.4,934.9" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="437.8,944.6 456.1,944.6 456.1,725.4 437.8,725.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="474.8,563.8 483.5,563.8 486.3,562.4 477.7,562.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="483.5,668.8 483.5,563.8 486.3,562.4 486.3,666.5" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="474.8,668.8 483.5,668.8 483.5,563.8 474.8,563.8" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="626.5,563.8 635.2,563.8 636.7,562.4 628.0,562.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="635.2,668.8 635.2,563.8 636.7,562.4 636.7,666.5" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="626.5,668.8 635.2,668.8 635.2,563.8 626.5,563.8" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="1143.9,725.4 1162.2,725.4 1155.5,719.8 1137.6,719.8" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="1143.9,944.6 1143.9,725.4 1137.6,719.8 1137.6,934.9" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="1143.9,944.6 1162.2,944.6 1162.2,725.4 1143.9,725.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="1460.4,725.4 1478.7,725.4 1466.3,719.8 1448.4,719.8" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="1460.4,944.6 1460.4,725.4 1448.4,719.8 1448.4,934.9" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="1460.4,944.6 1478.7,944.6 1478.7,725.4 1460.4,725.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="964.8,563.8 973.5,563.8 972.0,562.4 963.3,562.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="964.8,668.8 964.8,563.8 963.3,562.4 963.3,666.5" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="964.8,668.8 973.5,668.8 973.5,563.8 964.8,563.8" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="1116.5,563.8 1125.2,563.8 1122.3,562.4 1113.7,562.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="1116.5,668.8 1116.5,563.8 1113.7,562.4 1113.7,666.5" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="1116.5,668.8 1125.2,668.8 1125.2,563.8 1116.5,563.8" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="42.6,743.9 441.2,743.9 649.9,552.6 483.1,552.6" fill="#F4F3ED" stroke="#00000030" stroke-width="1.40"/><polygon points="1158.8,743.9 1557.4,743.9 1116.9,552.6 950.1,552.6" fill="#F4F3ED" stroke="#00000030" stroke-width="1.40"/><polygon points="243.0,738.4 259.4,738.4 259.4,630.6 243.0,630.6" fill="#C6CACC"/><polygon points="1340.6,738.4 1357.0,738.4 1357.0,630.6 1340.6,630.6" fill="#C6CACC"/><polygon points="243.0,738.4 243.0,630.6 561.3,507.4 561.3,553.6" fill="#A2A8AB"/><polygon points="259.4,738.4 259.4,630.6 568.3,507.4 568.3,553.6" fill="#B6BBBE"/><polygon points="1340.6,738.4 1340.6,630.6 1031.7,507.4 1031.7,553.6" fill="#A2A8AB"/><polygon points="1357.0,738.4 1357.0,630.6 1038.7,507.4 1038.7,553.6" fill="#B6BBBE"/><line x1="324.6" y1="621.0" x2="574.8" y2="621.0" stroke="#00000018" stroke-width="1.40" /><line x1="427.6" y1="576.4" x2="623.6" y2="576.4" stroke="#00000018" stroke-width="1.40" /><line x1="1025.2" y1="621.0" x2="1275.4" y2="621.0" stroke="#00000018" stroke-width="1.40" /><line x1="976.4" y1="576.4" x2="1172.4" y2="576.4" stroke="#00000018" stroke-width="1.40" /><polygon points="1533.9,611.0 1656.9,611.0 1334.0,537.1 1257.3,537.1" fill="#DEDDD6" stroke="#00000022" stroke-width="1.00"/><polygon points="1533.9,811.6 1533.9,611.0 1257.3,537.1 1257.3,662.1" fill="#383E42" stroke="#00000022" stroke-width="1.00"/><polygon points="1533.9,811.6 1656.9,811.6 1656.9,611.0 1533.9,611.0" fill="#383E42" stroke="#00000022" stroke-width="1.00"/><polygon points="480.2,561.6 536.5,561.6 536.5,521.6 480.2,521.6" fill="#262C30"/><polygon points="566.1,561.6 622.4,561.6 622.4,521.6 566.1,521.6" fill="#262C30"/><polygon points="977.6,561.6 1033.9,561.6 1033.9,521.6 977.6,521.6" fill="#262C30"/><polygon points="1063.5,561.6 1119.8,561.6 1119.8,521.6 1063.5,521.6" fill="#262C30"/><polygon points="483.5,556.6 532.4,556.6 532.4,526.2 483.5,526.2" fill="#414B52"/><polygon points="569.5,556.6 618.4,556.6 618.4,526.2 569.5,526.2" fill="#414B52"/><polygon points="981.6,556.6 1030.5,556.6 1030.5,526.2 981.6,526.2" fill="#414B52"/><polygon points="1067.6,556.6 1116.5,556.6 1116.5,526.2 1067.6,526.2" fill="#414B52"/><polygon points="363.4,678.1 368.5,678.1 368.5,614.6 363.4,614.6" fill="#3B4145"/><polygon points="385.2,665.0 390.0,665.0 390.0,604.7 385.2,604.7" fill="#3B4145"/><polygon points="414.8,678.1 419.9,678.1 419.9,614.6 414.8,614.6" fill="#3B4145"/><polygon points="434.0,665.0 438.9,665.0 438.9,604.7 434.0,604.7" fill="#3B4145"/><polygon points="351.6,609.0 423.4,609.0 449.1,595.8 382.2,595.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="423.4,616.7 423.4,609.0 449.1,595.8 449.1,602.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="351.6,616.7 423.4,616.7 423.4,609.0 351.6,609.0" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="384.4,596.7 443.1,596.7 443.1,530.9 384.4,530.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="671.9,678.1 677.0,678.1 677.0,614.6 671.9,614.6" fill="#3B4145"/><polygon points="678.3,665.0 683.2,665.0 683.2,604.7 678.3,604.7" fill="#3B4145"/><polygon points="723.3,678.1 728.5,678.1 728.5,614.6 723.3,614.6" fill="#3B4145"/><polygon points="727.1,665.0 732.0,665.0 732.0,604.7 727.1,604.7" fill="#3B4145"/><polygon points="663.3,609.0 735.1,609.0 739.5,595.8 672.6,595.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="735.1,616.7 735.1,609.0 739.5,595.8 739.5,602.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="663.3,616.7 735.1,616.7 735.1,609.0 663.3,609.0" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="676.2,596.7 734.9,596.7 734.9,530.9 676.2,530.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="871.5,678.1 876.7,678.1 876.7,614.6 871.5,614.6" fill="#3B4145"/><polygon points="868.0,665.0 872.9,665.0 872.9,604.7 868.0,604.7" fill="#3B4145"/><polygon points="923.0,678.1 928.1,678.1 928.1,614.6 923.0,614.6" fill="#3B4145"/><polygon points="916.8,665.0 921.7,665.0 921.7,604.7 916.8,604.7" fill="#3B4145"/><polygon points="864.9,609.0 936.7,609.0 927.4,595.8 860.5,595.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="864.9,616.7 864.9,609.0 860.5,595.8 860.5,602.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="864.9,616.7 936.7,616.7 936.7,609.0 864.9,609.0" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="865.1,596.7 923.8,596.7 923.8,530.9 865.1,530.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1180.1,678.1 1185.2,678.1 1185.2,614.6 1180.1,614.6" fill="#3B4145"/><polygon points="1161.1,665.0 1166.0,665.0 1166.0,604.7 1161.1,604.7" fill="#3B4145"/><polygon points="1231.5,678.1 1236.6,678.1 1236.6,614.6 1231.5,614.6" fill="#3B4145"/><polygon points="1210.0,665.0 1214.8,665.0 1214.8,604.7 1210.0,604.7" fill="#3B4145"/><polygon points="1176.6,609.0 1248.4,609.0 1217.8,595.8 1150.9,595.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="1176.6,616.7 1176.6,609.0 1150.9,595.8 1150.9,602.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1176.6,616.7 1248.4,616.7 1248.4,609.0 1176.6,609.0" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1156.9,596.7 1215.6,596.7 1215.6,530.9 1156.9,530.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="402.1,597.4 472.1,597.4 472.1,547.6 402.1,547.6" fill="#262C30"/><polygon points="508.9,597.4 578.9,597.4 578.9,547.6 508.9,547.6" fill="#262C30"/><polygon points="1021.1,597.4 1091.1,597.4 1091.1,547.6 1021.1,547.6" fill="#262C30"/><polygon points="1127.9,597.4 1197.9,597.4 1197.9,547.6 1127.9,547.6" fill="#262C30"/><polygon points="406.0,591.3 466.9,591.3 466.9,553.4 406.0,553.4" fill="#414B52"/><polygon points="513.0,591.3 573.9,591.3 573.9,553.4 513.0,553.4" fill="#414B52"/><polygon points="1026.1,591.3 1087.0,591.3 1087.0,553.4 1026.1,553.4" fill="#414B52"/><polygon points="1133.1,591.3 1194.0,591.3 1194.0,553.4 1133.1,553.4" fill="#414B52"/><polygon points="253.8,744.2 260.2,744.2 260.2,664.7 253.8,664.7" fill="#3B4145"/><polygon points="287.5,723.9 293.5,723.9 293.5,649.3 287.5,649.3" fill="#3B4145"/><polygon points="318.1,744.2 324.6,744.2 324.6,664.7 318.1,664.7" fill="#3B4145"/><polygon points="347.8,723.9 353.9,723.9 353.9,649.3 347.8,649.3" fill="#3B4145"/><polygon points="237.7,658.3 327.7,658.3 367.5,637.8 285.0,637.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="327.7,667.9 327.7,658.3 367.5,637.8 367.5,646.6" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="237.7,667.9 327.7,667.9 327.7,658.3 237.7,658.3" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="287.0,639.3 359.4,639.3 359.4,558.0 287.0,558.0" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="639.8,744.2 646.2,744.2 646.2,664.7 639.8,664.7" fill="#3B4145"/><polygon points="649.6,723.9 655.7,723.9 655.7,649.3 649.6,649.3" fill="#3B4145"/><polygon points="704.1,744.2 710.5,744.2 710.5,664.7 704.1,664.7" fill="#3B4145"/><polygon points="710.0,723.9 716.0,723.9 716.0,649.3 710.0,649.3" fill="#3B4145"/><polygon points="628.5,658.3 718.6,658.3 725.4,637.8 643.0,637.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="718.6,667.9 718.6,658.3 725.4,637.8 725.4,646.6" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="628.5,667.9 718.6,667.9 718.6,658.3 628.5,658.3" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="647.3,639.3 719.7,639.3 719.7,558.0 647.3,558.0" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="889.5,744.2 895.9,744.2 895.9,664.7 889.5,664.7" fill="#3B4145"/><polygon points="884.0,723.9 890.0,723.9 890.0,649.3 884.0,649.3" fill="#3B4145"/><polygon points="953.8,744.2 960.2,744.2 960.2,664.7 953.8,664.7" fill="#3B4145"/><polygon points="944.3,723.9 950.4,723.9 950.4,649.3 944.3,649.3" fill="#3B4145"/><polygon points="881.4,658.3 971.5,658.3 957.0,637.8 874.6,637.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="881.4,667.9 881.4,658.3 874.6,637.8 874.6,646.6" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="881.4,667.9 971.5,667.9 971.5,658.3 881.4,658.3" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="880.3,639.3 952.7,639.3 952.7,558.0 880.3,558.0" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1275.4,744.2 1281.9,744.2 1281.9,664.7 1275.4,664.7" fill="#3B4145"/><polygon points="1246.1,723.9 1252.2,723.9 1252.2,649.3 1246.1,649.3" fill="#3B4145"/><polygon points="1339.8,744.2 1346.2,744.2 1346.2,664.7 1339.8,664.7" fill="#3B4145"/><polygon points="1306.5,723.9 1312.5,723.9 1312.5,649.3 1306.5,649.3" fill="#3B4145"/><polygon points="1272.3,658.3 1362.3,658.3 1315.0,637.8 1232.5,637.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="1272.3,667.9 1272.3,658.3 1232.5,637.8 1232.5,646.6" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1272.3,667.9 1362.3,667.9 1362.3,658.3 1272.3,658.3" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1240.6,639.3 1313.0,639.3 1313.0,558.0 1240.6,558.0" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="273.4,656.3 366.1,656.3 366.1,590.5 273.4,590.5" fill="#262C30"/><polygon points="414.8,656.3 507.5,656.3 507.5,590.5 414.8,590.5" fill="#262C30"/><polygon points="1092.5,656.3 1185.2,656.3 1185.2,590.5 1092.5,590.5" fill="#262C30"/><polygon points="1233.9,656.3 1326.6,656.3 1326.6,590.5 1233.9,590.5" fill="#262C30"/><polygon points="278.2,648.4 358.9,648.4 358.9,598.3 278.2,598.3" fill="#414B52"/><polygon points="420.0,648.4 500.6,648.4 500.6,598.3 420.0,598.3" fill="#414B52"/><polygon points="1099.4,648.4 1180.0,648.4 1180.0,598.3 1099.4,598.3" fill="#414B52"/><polygon points="1241.1,648.4 1321.8,648.4 1321.8,598.3 1241.1,598.3" fill="#414B52"/><polygon points="70.8,854.5 79.4,854.5 79.4,748.4 70.8,748.4" fill="#3B4145"/><polygon points="129.6,819.1 137.5,819.1 137.5,721.5 129.6,721.5" fill="#3B4145"/><polygon points="156.7,854.5 165.3,854.5 165.3,748.4 156.7,748.4" fill="#3B4145"/><polygon points="208.5,819.1 216.4,819.1 216.4,721.5 208.5,721.5" fill="#3B4145"/><polygon points="46.1,741.2 166.8,741.2 236.2,705.5 128.8,705.5" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="166.8,754.1 166.8,741.2 236.2,705.5 236.2,716.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="46.1,754.1 166.8,754.1 166.8,741.2 46.1,741.2" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="130.1,707.8 224.7,707.8 224.7,601.8 130.1,601.8" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="586.1,854.5 594.7,854.5 594.7,748.4 586.1,748.4" fill="#3B4145"/><polygon points="603.3,819.1 611.2,819.1 611.2,721.5 603.3,721.5" fill="#3B4145"/><polygon points="671.9,854.5 680.5,854.5 680.5,748.4 671.9,748.4" fill="#3B4145"/><polygon points="682.3,819.1 690.2,819.1 690.2,721.5 682.3,721.5" fill="#3B4145"/><polygon points="570.1,741.2 690.8,741.2 702.8,705.5 595.3,705.5" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="690.8,754.1 690.8,741.2 702.8,705.5 702.8,716.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="570.1,754.1 690.8,754.1 690.8,741.2 570.1,741.2" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="600.5,707.8 695.1,707.8 695.1,601.8 600.5,601.8" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="919.5,854.5 928.1,854.5 928.1,748.4 919.5,748.4" fill="#3B4145"/><polygon points="909.8,819.1 917.7,819.1 917.7,721.5 909.8,721.5" fill="#3B4145"/><polygon points="1005.3,854.5 1013.9,854.5 1013.9,748.4 1005.3,748.4" fill="#3B4145"/><polygon points="988.8,819.1 996.7,819.1 996.7,721.5 988.8,721.5" fill="#3B4145"/><polygon points="909.2,741.2 1029.9,741.2 1004.7,705.5 897.2,705.5" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="909.2,754.1 909.2,741.2 897.2,705.5 897.2,716.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="909.2,754.1 1029.9,754.1 1029.9,741.2 909.2,741.2" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="904.9,707.8 999.5,707.8 999.5,601.8 904.9,601.8" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1434.7,854.5 1443.3,854.5 1443.3,748.4 1434.7,748.4" fill="#3B4145"/><polygon points="1383.6,819.1 1391.5,819.1 1391.5,721.5 1383.6,721.5" fill="#3B4145"/><polygon points="1520.6,854.5 1529.2,854.5 1529.2,748.4 1520.6,748.4" fill="#3B4145"/><polygon points="1462.5,819.1 1470.4,819.1 1470.4,721.5 1462.5,721.5" fill="#3B4145"/><polygon points="1433.2,741.2 1553.9,741.2 1471.2,705.5 1363.8,705.5" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="1433.2,754.1 1433.2,741.2 1363.8,705.5 1363.8,716.9" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1433.2,754.1 1553.9,754.1 1553.9,741.2 1433.2,741.2" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1375.3,707.8 1469.9,707.8 1469.9,601.8 1375.3,601.8" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><rect width="1600" height="1000" fill="url(#vigB)"/></svg></div><div class="pcap"><b>B · 车间办公室 58㎡ · 12 工位</b><span>视点：南侧入口，向北看窗墙</span></div><ul class="keys"><li><span class="k">01</span><span>白色矿棉板 600 × 600 明缝，管线走吊顶内</span></li><li><span class="k">02</span><span>悬吊线性灯 4 道，对位工位长轴，桌面 500 lx</span></li><li><span class="k">03</span><span>北向双窗保留，深灰铝框 + 遮光卷帘</span></li><li><span class="k">04</span><span>12 工位 = 2 组 1200 × 4500 对坐，白台面 + RAL 7016 桌架</span></li><li><span class="k">05</span><span>中置低屏风 H1080，不做高隔断，保持全场视线</span></li><li><span class="k">06</span><span>中央通道 RAL 1023 标线，与车间同一套语言</span></li><li><span class="k">07</span><span>两侧墙 900 高 RAL 7016 墙裙 + 不锈钢分色线，耐脏耐撞</span></li><li><span class="k">08</span><span>生产看板 磁性白板 2500 × 1100，班前会用</span></li><li><span class="k">09</span><span>茶水 / 文印柜 RAL 7016 柜身 + 白色台面</span></li></ul></div><div class="plate"><div class="frame"><svg viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="vigC" cx="50%" cy="46%" r="72%"><stop offset="56%" stop-color="#000" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".24"/></radialGradient></defs><rect width="1600" height="1000" fill="#D2D2CE"/><polygon points="-2140.0,-1010.0 3740.0,-1010.0 1199.1,208.6 400.9,208.6" fill="#F4F3EF"/><polygon points="-2140.0,3190.0 3740.0,3190.0 1199.1,778.7 400.9,778.7" fill="#C2C2BE"/><polygon points="-2140.0,3190.0 -2140.0,-1010.0 400.9,208.6 400.9,778.7" fill="#E2E6E7"/><polygon points="3740.0,3190.0 3740.0,-1010.0 1199.1,208.6 1199.1,778.7" fill="#DBDAD3"/><polygon points="400.9,778.7 1199.1,778.7 1199.1,208.6 400.9,208.6" fill="#F0EFE9"/><polygon points="453.7,585.4 1146.3,585.4 1146.3,285.9 453.7,285.9" fill="#2C3134"/><polygon points="467.9,571.2 1132.1,571.2 1132.1,300.2 467.9,300.2" fill="#C3D2D6"/><line x1="687.9" y1="571.2" x2="687.9" y2="300.1" stroke="#2C3134" stroke-width="2.80" /><line x1="912.1" y1="571.2" x2="912.1" y2="300.1" stroke="#2C3134" stroke-width="2.80" /><polygon points="437.2,281.8 1162.8,281.8 1162.8,249.2 437.2,249.2" fill="#DAD9D2"/><polygon points="400.8,778.8 1199.2,778.8 1199.2,760.5 400.8,760.5" fill="#B3B7B9"/><polygon points="-2140.0,3100.0 -2140.0,-890.0 400.9,224.9 400.9,766.5" fill="#C6D2D6" opacity=".95"/><line x1="-2140.0" y1="115.0" x2="400.9" y2="361.3" stroke="#00000026" stroke-width="2.00" /><polygon points="-2140.0,3100.0 -2140.0,1690.0 400.9,575.1 400.9,766.5" fill="#E4E8E9"/><line x1="-670.0" y1="1750.0" x2="-670.0" y2="-245.0" stroke="#1B1E20" stroke-width="3.40" /><line x1="-40.0" y1="1171.4" x2="-40.0" y2="31.4" stroke="#1B1E20" stroke-width="3.40" /><line x1="212.0" y1="940.0" x2="212.0" y2="142.0" stroke="#1B1E20" stroke-width="3.40" /><line x1="347.7" y1="815.4" x2="347.7" y2="201.5" stroke="#1B1E20" stroke-width="3.40" /><line x1="-2140.0" y1="1690.0" x2="400.9" y2="575.1" stroke="#1B1E20" stroke-width="2.60" /><line x1="-2140.0" y1="-890.0" x2="400.9" y2="224.9" stroke="#1B1E20" stroke-width="3.40" /><line x1="-2140.0" y1="3100.0" x2="400.9" y2="766.5" stroke="#1B1E20" stroke-width="3.40" /><polygon points="2156.9,1687.7 2156.9,-8.5 1246.6,265.6 1246.6,823.8" fill="#C9A87C"/><line x1="1682.0" y1="1237.0" x2="1682.0" y2="134.5" stroke="#00000018" stroke-width="1.80" /><line x1="1473.3" y1="1038.9" x2="1473.3" y2="197.3" stroke="#00000018" stroke-width="1.80" /><line x1="1337.8" y1="910.4" x2="1337.8" y2="238.1" stroke="#00000018" stroke-width="1.80" /><polygon points="1704.6,796.9 1704.6,400.0 1318.8,400.0 1318.8,627.6" fill="#1C2124"/><polygon points="1673.3,760.9 1673.3,422.3 1329.7,413.5 1329.7,618.9" fill="#2C343A"/><polygon points="2156.9,1687.7 2156.9,1625.4 1246.6,803.3 1246.6,823.8" fill="#B3B7B9"/><line x1="800.0" y1="244.7" x2="800.0" y2="68.2" stroke="#6E7477" stroke-width="1.80" /><line x1="800.0" y1="291.5" x2="800.0" y2="168.2" stroke="#6E7477" stroke-width="1.80" /><polygon points="766.7,227.8 833.3,227.8 819.6,298.5 780.4,298.5" fill="#2C3134"/><polygon points="774.6,251.3 825.4,251.3 815.0,312.3 785.0,312.3" fill="#FFF6DF"/><polygon points="627.8,850.0 651.3,850.0 655.1,838.6 632.2,838.6" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="651.3,1127.8 651.3,850.0 655.1,838.6 655.1,1109.3" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="627.8,1127.8 651.3,1127.8 651.3,850.0 627.8,850.0" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="948.7,850.0 972.2,850.0 967.8,838.6 944.9,838.6" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="948.7,1127.8 948.7,850.0 944.9,838.6 944.9,1109.3" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="948.7,1127.8 972.2,1127.8 972.2,850.0 948.7,850.0" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="694.1,676.7 708.6,676.7 710.0,672.4 695.8,672.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="708.6,847.6 708.6,676.7 710.0,672.4 710.0,840.5" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="694.1,847.6 708.6,847.6 708.6,676.7 694.1,676.7" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="891.4,676.7 905.9,676.7 904.2,672.4 890.0,672.4" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="891.4,847.6 891.4,676.7 890.0,672.4 890.0,840.5" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="891.4,847.6 905.9,847.6 905.9,676.7 891.4,676.7" fill="#2E3438" stroke="#00000020" stroke-width="0.80"/><polygon points="580.5,891.7 1019.5,891.7 911.1,648.9 688.9,648.9" fill="#E8E6DC" stroke="#00000038" stroke-width="1.60"/><polygon points="580.5,904.9 1019.5,904.9 1019.5,891.7 580.5,891.7" fill="#D4D3CC"/><polygon points="487.8,881.0 496.6,881.0 496.6,772.4 487.8,772.4" fill="#3B4145"/><polygon points="515.6,838.2 523.6,838.2 523.6,739.3 515.6,739.3" fill="#3B4145"/><polygon points="575.8,881.0 584.6,881.0 584.6,772.4 575.8,772.4" fill="#3B4145"/><polygon points="595.7,838.2 603.7,838.2 603.7,739.3 595.7,739.3" fill="#3B4145"/><polygon points="469.3,766.3 593.1,766.3 618.1,722.0 509.3,722.0" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="593.1,779.5 593.1,766.3 618.1,722.0 618.1,733.6" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="469.3,779.5 593.1,779.5 593.1,766.3 469.3,766.3" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="513.6,724.9 609.5,724.9 609.5,617.4 513.6,617.4" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1015.4,881.0 1024.2,881.0 1024.2,772.4 1015.4,772.4" fill="#3B4145"/><polygon points="996.3,838.2 1004.3,838.2 1004.3,739.3 996.3,739.3" fill="#3B4145"/><polygon points="1103.4,881.0 1112.2,881.0 1112.2,772.4 1103.4,772.4" fill="#3B4145"/><polygon points="1076.4,838.2 1084.4,838.2 1084.4,739.3 1076.4,739.3" fill="#3B4145"/><polygon points="1006.9,766.3 1130.7,766.3 1090.7,722.0 981.9,722.0" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="1006.9,779.5 1006.9,766.3 981.9,722.0 981.9,733.6" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1006.9,779.5 1130.7,779.5 1130.7,766.3 1006.9,766.3" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="990.5,724.9 1086.4,724.9 1086.4,617.4 990.5,617.4" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="422.8,981.2 433.4,981.2 433.4,850.0 422.8,850.0" fill="#3B4145"/><polygon points="462.6,919.9 472.1,919.9 472.1,802.5 462.6,802.5" fill="#3B4145"/><polygon points="529.1,981.2 539.7,981.2 539.7,850.0 529.1,850.0" fill="#3B4145"/><polygon points="557.7,919.9 567.2,919.9 567.2,802.5 557.7,802.5" fill="#3B4145"/><polygon points="398.8,844.4 549.0,844.4 584.9,780.8 456.2,780.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="549.0,860.4 549.0,844.4 584.9,780.8 584.9,794.5" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="398.8,860.4 549.0,860.4 549.0,844.4 398.8,844.4" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="460.8,784.9 574.3,784.9 574.3,657.5 460.8,657.5" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1060.3,981.2 1070.9,981.2 1070.9,850.0 1060.3,850.0" fill="#3B4145"/><polygon points="1032.8,919.9 1042.3,919.9 1042.3,802.5 1032.8,802.5" fill="#3B4145"/><polygon points="1166.6,981.2 1177.2,981.2 1177.2,850.0 1166.6,850.0" fill="#3B4145"/><polygon points="1127.9,919.9 1137.4,919.9 1137.4,802.5 1127.9,802.5" fill="#3B4145"/><polygon points="1051.0,844.4 1201.2,844.4 1143.8,780.8 1015.1,780.8" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="1051.0,860.4 1051.0,844.4 1015.1,780.8 1015.1,794.5" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1051.0,860.4 1201.2,860.4 1201.2,844.4 1051.0,844.4" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1025.7,784.9 1139.2,784.9 1139.2,657.5 1025.7,657.5" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="323.6,1134.2 337.0,1134.2 337.0,968.4 323.6,968.4" fill="#3B4145"/><polygon points="385.4,1038.9 397.1,1038.9 397.1,894.7 385.4,894.7" fill="#3B4145"/><polygon points="457.8,1134.2 471.2,1134.2 471.2,968.4 457.8,968.4" fill="#3B4145"/><polygon points="502.2,1038.9 513.9,1038.9 513.9,894.7 502.2,894.7" fill="#3B4145"/><polygon points="290.1,964.8 481.0,964.8 536.9,865.9 379.3,865.9" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="481.0,985.1 481.0,964.8 536.9,865.9 536.9,882.7" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="290.1,985.1 481.0,985.1 481.0,964.8 290.1,964.8" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="384.0,872.1 523.2,872.1 523.2,715.8 384.0,715.8" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1128.8,1134.2 1142.2,1134.2 1142.2,968.4 1128.8,968.4" fill="#3B4145"/><polygon points="1086.1,1038.9 1097.8,1038.9 1097.8,894.7 1086.1,894.7" fill="#3B4145"/><polygon points="1263.0,1134.2 1276.4,1134.2 1276.4,968.4 1263.0,968.4" fill="#3B4145"/><polygon points="1202.9,1038.9 1214.6,1038.9 1214.6,894.7 1202.9,894.7" fill="#3B4145"/><polygon points="1119.0,964.8 1309.9,964.8 1220.7,865.9 1063.1,865.9" fill="#767D81" stroke="#00000024" stroke-width="0.80"/><polygon points="1119.0,985.1 1119.0,964.8 1063.1,865.9 1063.1,882.7" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1119.0,985.1 1309.9,985.1 1309.9,964.8 1119.0,964.8" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><polygon points="1076.8,872.1 1216.0,872.1 1216.0,715.8 1076.8,715.8" fill="#666D72" stroke="#00000024" stroke-width="0.80"/><rect width="1600" height="1000" fill="url(#vigC)"/></svg></div><div class="pcap"><b>C · 接待室 13.6㎡ · 6 座</b><span>视点：门口，向北看窗墙</span></div><ul class="keys"><li><span class="k">01</span><span>黑钢细框玻璃隔断，1000 以下实体、以上通透，可加内置百叶</span></li><li><span class="k">02</span><span>桦木胶合板墙面，横向 600 分缝 —— 全层唯一的暖色</span></li><li><span class="k">03</span><span>65″ 显示屏嵌入木饰面，线路暗埋</span></li><li><span class="k">04</span><span>会议桌 1000 × 2000，白色台面 + RAL 7016 桌架</span></li><li><span class="k">05</span><span>单支悬吊线性灯 L1600，桌面 500 lx，4000K</span></li><li><span class="k">06</span><span>北窗保留 + 遮光卷帘，暗盒藏于吊顶</span></li></ul></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><span class="sheet-no">04</span><h2 class="sheet-title">企业形象墙立面</h2>
+    <span class="sheet-note">1 : 50 · mm</span></div>
+  <p class="lead">大厅南墙整面，5580 × 3200。这是全层唯一值得多花钱的一面墙——客户进门第一眼，也是照片会拍到的地方。</p>
+  <div class="plate"><div class="frame" style="background:#EDEBE6"><svg viewBox="-750 -700 9350 5300" xmlns="http://www.w3.org/2000/svg">
+<g font-family="'IBM Plex Mono',monospace">
+  <rect x="0" y="0" width="5580" height="3200" fill="#383E42"/>
+  <rect x="0" y="0" width="5580" height="120" fill="#2A2F32"/>
+  <rect x="0" y="3080" width="5580" height="120" fill="#9AA0A3"/>
+  <rect x="140" y="180" width="5300" height="60" fill="#575E62"/>
+  <path d="M140,240 L5440,240 L5150,760 L430,760 Z" fill="#FFFFFF" opacity=".07"/>
+  <text x="2790" y="1620" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="500"
+        font-size="430" letter-spacing="62" fill="#F2F2EE">QIANGTONG</text>
+  <text x="2790" y="1950" text-anchor="middle" font-family="Oswald,sans-serif"
+        font-size="150" letter-spacing="26" fill="#8E9599">MASCHINENBAU · 强通机械</text>
+  <rect x="1590" y="2150" width="2400" height="1050" fill="none" stroke="#8E9599" stroke-width="18" stroke-dasharray="90 60"/>
+  <text x="2790" y="2700" text-anchor="middle" font-size="128" fill="#8E9599">前台投影 2400 × 700 × H1050</text>
+  <g stroke="#6E7276" stroke-width="12" fill="none">
+    <line x1="0" y1="-260" x2="5580" y2="-260"/>
+    <line x1="0" y1="-360" x2="0" y2="-160"/><line x1="5580" y1="-360" x2="5580" y2="-160"/>
+    <line x1="-300" y1="0" x2="-300" y2="3200"/>
+    <line x1="-400" y1="0" x2="-200" y2="0"/><line x1="-400" y1="3200" x2="-200" y2="3200"/>
+    <line x1="-400" y1="3080" x2="-200" y2="3080"/>
+    <line x1="5880" y1="1290" x2="6180" y2="1290"/>
+    <line x1="5880" y1="1620" x2="6180" y2="1620"/>
+    <line x1="5880" y1="240" x2="6180" y2="240"/>
+  </g>
+  <g fill="#6E7276" font-size="165">
+    <text x="2790" y="-340" text-anchor="middle">5580</text>
+    <text x="-380" y="1600" text-anchor="middle" transform="rotate(-90 -380 1600)">3200</text>
+    <text x="-380" y="3200" text-anchor="middle" transform="rotate(-90 -380 3200)">120</text>
+    <text x="6260" y="300">洗墙灯槽 CL 3020</text>
+    <text x="6260" y="1350">发光字 H340 · 字距 62</text>
+    <text x="6260" y="1680">字底距地 1580</text>
+  </g>
+  <g fill="#6E7276" font-size="150">
+    <text x="0" y="3600">立面材料　氟碳喷涂铝板 RAL 7016 哑光 · 分格 1200 × 3200 · 明缝 10 · 底部不锈钢发纹踢脚 120</text>
+    <text x="0" y="3850">发光字　　亚克力面 + 内置 LED，4000K · 哑光深灰底配白字，白天关灯对比度亦足够</text>
+    <text x="0" y="4100">洗墙灯　　顶部内凹灯槽，光线自上而下贴墙洗过，不打在字面上形成反光</text>
+  </g>
+</g>
+</svg></div>
+    <div class="pcap"><b>形象墙立面图</b><span>企业色与 LOGO 待甲方提供 VI 后套用</span></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><span class="sheet-no">05</span><h2 class="sheet-title">四个决定风格的细节</h2>
+    <span class="sheet-note">Details</span></div>
+  <p class="lead">德式工业和「普通白墙办公室」的差别，几乎全在这四个地方。它们加起来不到全额的 5%，但去掉任何一个，风格就散了。</p>
+  <div class="dets">
+    <div class="det"><div class="fig"><svg viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="190" fill="#D2D2CE"/>
+<line x1="0" y1="60" x2="400" y2="60" stroke="#00000012" stroke-width="2"/>
+<line x1="0" y1="130" x2="400" y2="130" stroke="#00000012" stroke-width="2"/>
+<rect x="46" y="0" width="13" height="190" fill="#E8B900"/>
+<rect x="286" y="0" width="13" height="190" fill="#E8B900"/>
+<g stroke="#5A5F62" stroke-width="1.6" fill="none">
+<line x1="46" y1="165" x2="46" y2="182"/><line x1="299" y1="165" x2="299" y2="182"/>
+<line x1="46" y1="174" x2="299" y2="174"/></g>
+<text x="172" y="169" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="13" fill="#4A4F52">2000</text>
+</svg></div><div class="txt">
+      <h4>地面标线</h4><p>RAL 1023 交通黄，宽 100，划出入库通道净宽 2000 与办公主通道。耐磨地坪上直接涂刷，一次成型。</p>
+      <p class="spec">约 60 m · 2,100 元</p></div></div>
+    <div class="det"><div class="fig"><svg viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="190" fill="#E7E6E1"/>
+<rect x="90" y="46" width="220" height="66" fill="#FBFAF7" stroke="#B9BCBE" stroke-width="2"/>
+<rect x="90" y="46" width="9" height="66" fill="#383E42"/>
+<text x="118" y="80" font-family="Oswald,sans-serif" font-size="25" letter-spacing="2" fill="#22272A">1.02</text>
+<text x="118" y="103" font-family="Oswald,sans-serif" font-size="14" letter-spacing="1.6" fill="#6E7276">BESPRECHUNG · 接待室</text>
+<g stroke="#8A8E90" stroke-width="1.4" fill="none">
+<line x1="90" y1="126" x2="90" y2="140"/><line x1="310" y1="126" x2="310" y2="140"/><line x1="90" y1="134" x2="310" y2="134"/></g>
+<text x="200" y="156" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#6E7276">220 × 66</text>
+</svg></div><div class="txt">
+      <h4>DIN 门牌</h4><p>220 × 66 铝板，左侧 RAL 7016 色条，上行房间编号、下行德文 + 中文名称。全层统一挂高 1500。</p>
+      <p class="spec">12 块 · 2,160 元</p></div></div>
+    <div class="det"><div class="fig"><svg viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="190" fill="#E7E6E1"/>
+<rect x="60" y="16" width="280" height="96" fill="#F0EFE9"/>
+<rect x="60" y="116" width="280" height="4" fill="#9AA0A3"/>
+<rect x="60" y="120" width="280" height="54" fill="#383E42"/>
+<g stroke="#8A8E90" stroke-width="1.4" fill="none">
+<line x1="352" y1="120" x2="368" y2="120"/><line x1="352" y1="174" x2="368" y2="174"/><line x1="360" y1="120" x2="360" y2="174"/>
+<line x1="352" y1="16" x2="368" y2="16"/><line x1="360" y1="16" x2="360" y2="112"/></g>
+<text x="376" y="152" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#6E7276" transform="rotate(-90 376 152)">1200</text>
+<text x="150" y="150" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#C7CACC">RAL 7016</text>
+<text x="150" y="72" font-family="'IBM Plex Mono',monospace" font-size="12" fill="#7A7F82">RAL 9010</text>
+</svg></div><div class="txt">
+      <h4>墙裙与分色线</h4><p>公共区 1200、办公区 900 高 RAL 7016，交界一条 20mm 不锈钢分色线。分色线是关键——没有它就是「刷了半截漆」。</p>
+      <p class="spec">约 90 m · 4,050 元</p></div></div>
+    <div class="det"><div class="fig"><svg viewBox="0 0 400 190" xmlns="http://www.w3.org/2000/svg">
+<rect width="400" height="190" fill="#E7E6E1"/>
+<rect x="0" y="22" width="400" height="8" fill="#C8C7C2"/>
+<line x1="110" y1="30" x2="110" y2="66" stroke="#8A8E90" stroke-width="2.4"/>
+<line x1="290" y1="30" x2="290" y2="66" stroke="#8A8E90" stroke-width="2.4"/>
+<rect x="52" y="66" width="296" height="15" fill="#4A5054"/>
+<rect x="58" y="81" width="284" height="9" fill="#FFF6DF"/>
+<path d="M58,90 L20,178 L380,178 L342,90 Z" fill="#FFF6DF" opacity=".28"/>
+<text x="200" y="126" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-size="12.5" fill="#5A5F62">悬吊铝型材 · 4000K · UGR&lt;19</text>
+</svg></div><div class="txt">
+      <h4>悬吊线性灯</h4><p>铝型材灯具成行悬吊，与工位长轴、与地面标线三者平行。灯的排布本身就是秩序感的来源。</p>
+      <p class="spec">升级差价 · 5,000 元</p></div></div>
+  </div>
+</section>
+
+<section class="sheet">
+  <div class="sheet-head"><span class="sheet-no">06</span><h2 class="sheet-title">造价：仍在 1200 元/㎡ 内</h2>
+    <span class="sheet-note">Kostenneutral</span></div>
+  <p class="lead">取消会议室省下的钱，加上德式做法本身省下的钱，正好换成形象墙、灯具、标识和木作的升级。总价基本不动。</p>
+  <div class="tablewrap">
+    <table>
+      <caption>相对上一版的增减（元）</caption>
+      <thead><tr><th>调整项</th><th>原因</th><th class="num">增减</th></tr></thead>
+      <tbody>
+        <tr><td>取消会议室玻璃隔断 18㎡</td><td>该处是入库门与大厅，不做分隔</td><td class="num neg">−8,640</td></tr>
+        <tr><td>取消会议室隔墙 20㎡</td><td>同上</td><td class="num neg">−3,600</td></tr>
+        <tr><td>玻璃门由 2 樘减为 1 樘</td><td>同上</td><td class="num neg">−2,800</td></tr>
+        <tr><td>大厅地面 通体砖改耐磨地坪</td><td>入库通道需承受推车荷载，且单价更低</td><td class="num neg">−3,600</td></tr>
+        <tr><td>大厅顶面 石膏板造型改露顶刷黑</td><td>德式工业本身的语言，同时省钱</td><td class="num neg">−2,275</td></tr>
+        <tr><td>地面标线 RAL 1023</td><td>风格核心，约 60 m</td><td class="num pos">+2,100</td></tr>
+        <tr><td>墙裙分色线（不锈钢 20mm）</td><td>风格核心，约 90 m</td><td class="num pos">+4,050</td></tr>
+        <tr><td>DIN 标识系统 12 块</td><td>风格核心</td><td class="num pos">+2,160</td></tr>
+        <tr><td>形象墙升级为氟碳铝板 + 发光字</td><td>唯一值得加钱的界面</td><td class="num pos">+5,000</td></tr>
+        <tr><td>灯具升级为铝型材悬吊线性灯</td><td>灯的排布即秩序</td><td class="num pos">+5,000</td></tr>
+        <tr><td>接待室桦木胶合板墙面 12㎡</td><td>全层唯一暖色</td><td class="num pos">+3,120</td></tr>
+        <tr class="tot"><td>净变化</td><td>合计仍为 1,204 元/㎡</td><td class="num">+515</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note" style="margin-top:24px">
+    <h4>还需要你定的三件事</h4>
+    <p><strong>1 · 企业 VI 标准色与 LOGO 矢量文件。</strong>效果图里的字是占位。德式做法只允许一个企业色，它会出现在形象墙发光字、门牌色条和玻璃磨砂带上——定下来我就套进去。</p>
+    <p><strong>2 · 层高与梁下净高。</strong>大厅露顶方案对梁下高度不敏感，但办公室吊顶 2700–2800 需要梁下至少 2900。</p>
+    <p><strong>3 · 大厅是否真的走推车 / 液压车。</strong>如果会，耐磨地坪的耐磨层要从 5kg/㎡ 提到 7kg/㎡，增加约 2,000 元；如果只是人工搬运，现方案够用。</p>
+  </div>
+</section>
+
+<footer>
+  <span>无锡强通机械办公楼 · 一层效果图与材料定案</span>
+  <span>矢量透视示意 · 非照片级渲染</span>
+  <span>2026.08</span>
+</footer>
+</div>
